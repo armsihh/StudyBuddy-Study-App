@@ -2,4 +2,17 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="coral">#E46B6B</color>
+    <color name="lightcoral">#F08787</color>
+    <color name="peach">#FFC7A7</color>
+    <color name="dullyellow">#FEE2AD</color>
+    <color name="neonyellow">#F8FAB4</color>
+    <color name="grey">#787878</color>
+    <color name="lightpeach">#FFF1D7</color>
+    <color name="maroontint">#7B3E3E</color>
+    <color name="green">#3A8D4E</color>
+    <color name="navy">#222230</color>
+    <color name="greyblue">#7A7AA2</color>
+    <color name="darkmaroon">#220808</color>
+
 </resources>
