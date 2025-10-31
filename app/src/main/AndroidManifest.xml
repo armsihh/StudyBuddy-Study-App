@@ -12,6 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.StudyBuddy">
         <activity
+            android:name=".studysessions"
+            android:exported="false" />
+        <activity
+            android:name=".subjects"
+            android:exported="false" />
+        <activity
             android:name=".splashscreen"
             android:exported="false" />
         <activity

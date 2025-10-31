@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/coral"
+    tools:context=".studysessions"
+    android:orientation="vertical">
+
+    <!-- Coral top bar -->
+    <RelativeLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="@color/coral"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+    </RelativeLayout>
+
+
+    <ImageView
+        android:layout_width="85dp"
+        android:layout_height="85dp"
+        android:src="@drawable/dinotask_1"
+        app:tint="@color/white"
+        android:scaleType="fitCenter"
+        android:layout_alignParentRight="true"/>
+    <!-- Scroll view to hold the two cards -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/topBar"
+        android:layout_above="@id/bottomBar"
+        android:padding="20dp"
+        android:background="@drawable/peachcardforbg"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_gravity="center">
+
+            <!-- Focus Mode Card -->
+            <RelativeLayout
+                android:id="@+id/focusCard"
+                android:layout_width="match_parent"
+                android:layout_height="270dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/studysessionshape"
+                android:elevation="3dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/focusmodeshape"
+                    android:scaleType="centerCrop"
+                    android:alpha="0.85" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Focus Mode"
+                    android:textSize="32sp"
+                    android:fontFamily="@font/nunitosans_bold"
+                    android:textColor="@color/black"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginBottom="12dp"
+                    android:layout_alignParentBottom="true"/>
+            </RelativeLayout>
+
+            <!-- My Material Card -->
+            <RelativeLayout
+                android:id="@+id/materialCard"
+                android:layout_width="match_parent"
+                android:layout_height="270dp"
+                android:background="@drawable/studysessionshape"
+                android:elevation="3dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/mymaterialshape"
+                    android:scaleType="centerCrop"
+                    android:alpha="0.85" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="My Material"
+                    android:textSize="32sp"
+                    android:fontFamily="@font/nunitosans_bold"
+                    android:textColor="@color/black"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginBottom="12dp"
+                    android:layout_alignParentBottom="true" />
+            </RelativeLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:layout_alignParentBottom="true">
+
+    </LinearLayout>
+</RelativeLayout>
