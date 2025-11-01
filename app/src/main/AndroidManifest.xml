@@ -12,6 +12,21 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.StudyBuddy">
         <activity
+            android:name=".newpassword"
+            android:exported="false" />
+        <activity
+            android:name=".forgotpassword2"
+            android:exported="false" />
+        <activity
+            android:name=".forgotpassword1"
+            android:exported="false" />
+        <activity
+            android:name=".signup"
+            android:exported="false" />
+        <activity
+            android:name=".login"
+            android:exported="false" />
+        <activity
             android:name=".studysessions"
             android:exported="false" />
         <activity
