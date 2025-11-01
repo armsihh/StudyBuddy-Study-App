@@ -12,6 +12,21 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.StudyBuddy">
         <activity
+            android:name=".delacc2"
+            android:exported="false" />
+        <activity
+            android:name=".delacc1"
+            android:exported="false" />
+        <activity
+            android:name=".focusoptions"
+            android:exported="false" />
+        <activity
+            android:name=".security"
+            android:exported="false" />
+        <activity
+            android:name=".notifsettings"
+            android:exported="false" />
+        <activity
             android:name=".newpassword"
             android:exported="false" />
         <activity

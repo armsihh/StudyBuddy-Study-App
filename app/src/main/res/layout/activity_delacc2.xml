@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/darkmaroon"
+    tools:context=".delacc2">
+
+    <!-- Back Arrow -->
+    <ImageView
+        android:id="@+id/backArrow"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="22dp"
+        android:src="@drawable/chevron_left"
+        app:tint="@color/neonyellow"
+        android:contentDescription="Back" />
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/deleteTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Delete Account"
+        android:textSize="22sp"
+        android:textColor="@color/neonyellow"
+        android:fontFamily="@font/nunitosans_bold"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="25dp" />
+
+    <!-- Subtitle -->
+    <TextView
+        android:id="@+id/deletesubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="To permanently delete your account, Kindly\nenter your password."
+        android:textColor="@color/dullyellow"
+        android:textAlignment="center"
+        android:gravity="center"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/deleteTitle"
+        android:layout_marginTop="60dp"
+        android:textSize="18dp"
+        android:fontFamily="@font/nunitosans_bold"/>
+
+    <LinearLayout
+        android:id="@+id/passwordContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layout_centerInParent="true">
+
+        <!-- Password Label -->
+        <TextView
+            android:id="@+id/passwordlabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Password"
+            android:textSize="20sp"
+            android:textColor="@color/neonyellow"
+            android:fontFamily="@font/nunitosans_bold" />
+
+        <!-- Password Input -->
+        <EditText
+            android:id="@+id/passwordInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="30dp"
+            android:layout_marginStart="30dp"
+            android:layout_marginTop="10dp"
+            android:hint="*********"
+            android:textColorHint="@color/black"
+            android:background="@drawable/rounded_white_box"
+            android:inputType="textPassword"
+            android:paddingStart="15dp"
+            android:textSize="25sp"
+            android:textAlignment="gravity"
+            android:fontFamily="@font/nunitosans_regular"/>
+    </LinearLayout>
+
+    <!-- Delete Account Button -->
+    <Button
+        android:id="@+id/deleteaccountbtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="50dp"
+        android:layout_centerHorizontal="true"
+        android:paddingEnd="50dp"
+        android:paddingStart="50dp"
+        android:layout_alignParentBottom="true"
+        android:text="Delete Account"
+        android:textSize="19sp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:fontFamily="@font/nunitosans_bold"
+        android:textColor="@color/neonyellow"
+        android:backgroundTint="@color/brightred"/>
+
+</RelativeLayout>

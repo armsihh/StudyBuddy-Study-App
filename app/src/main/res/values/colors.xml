@@ -14,5 +14,7 @@
     <color name="navy">#222230</color>
     <color name="greyblue">#7A7AA2</color>
     <color name="darkmaroon">#220808</color>
+    <color name = "coralbox">#E57373</color>
+    <color name = "brightred">#ff0000</color>
 
 </resources>

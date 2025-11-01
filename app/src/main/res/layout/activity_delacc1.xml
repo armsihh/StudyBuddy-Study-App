@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/darkmaroon"
+    tools:context=".delacc1">
+
+    <!-- Back Arrow -->
+    <ImageView
+        android:id="@+id/backArrow"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="22dp"
+        android:src="@drawable/chevron_left"
+        app:tint="@color/neonyellow"
+        android:contentDescription="Back" />
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/deleteTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Delete Account"
+        android:textSize="22sp"
+        android:textColor="@color/neonyellow"
+        android:fontFamily="@font/nunitosans_bold"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="25dp" />
+
+    <!-- Disclaimer Heading -->
+    <TextView
+        android:id="@+id/disclaimerHeading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Disclaimer"
+        android:textSize="25sp"
+        android:textColor="@color/coral"
+        android:fontFamily="@font/nunitosans_bold"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="100dp" />
+
+    <!-- Middle Vector Image -->
+    <ImageView
+        android:id="@+id/deleteIllustration"
+        android:layout_width="match_parent"
+        android:layout_height="250dp"
+        android:layout_centerHorizontal="true"
+        android:layout_marginEnd="80dp"
+        android:layout_below="@id/disclaimerHeading"
+        android:src="@drawable/group_85"
+        android:contentDescription="Illustration" />
+
+    <!-- Warning Text -->
+    <TextView
+        android:id="@+id/deleteWarningText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/deleteIllustration"
+        android:text="If you delete your account, all the app data, including the notes and lectures uploaded, will be erased and can’t be recovered.\n\nThis action can’t be undone and Study Buddy is not responsible for any loss!"
+        android:textColor="@color/neonyellow"
+        android:layout_marginEnd="50dp"
+        android:gravity="center"
+        android:fontFamily="@font/nunitosans_bold"
+        android:textSize="23sp" />
+
+    <!-- Delete My Account Button (as a link style) -->
+    <TextView
+        android:id="@+id/deleteAccountLink"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Delete My Account"
+        android:textColor="@color/brightred"
+        android:textSize="16sp"
+        android:fontFamily="@font/nunitosans_bold"
+        android:layout_centerHorizontal="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="50dp" />
+
+</RelativeLayout>
