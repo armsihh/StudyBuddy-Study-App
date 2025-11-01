@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/lightcoral"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Top Bar -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="20dp"
+        android:background="@color/coral">
+
+        <ImageButton
+            android:id="@+id/backbtn"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:src="@drawable/chevron_left"
+            app:tint="@color/neonyellow"
+            android:scaleType="fitCenter"
+            android:background="@android:color/transparent"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Calculus"
+            android:fontFamily="@font/nunitosans_bold"
+            android:textColor="@color/neonyellow"
+            android:textSize="26sp" />
+
+        <ImageButton
+            android:id="@+id/deletebtn"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:src="@drawable/trashicon"
+            app:tint="@color/neonyellow"
+            android:scaleType="fitCenter"
+            android:background="@android:color/transparent"/>
+    </LinearLayout>
+
+    <!-- Resource List -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/resourceRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/topBar"
+        android:layout_marginBottom="80dp"
+        android:padding="16dp"
+        android:clipToPadding="false" />
+
+    <!-- Floating Add Button -->
+    <RelativeLayout
+        android:id="@+id/addResourcebtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="25dp"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentEnd="true">
+
+        <!-- yellow circular background -->
+        <ImageButton
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/color_circle"
+            app:tint="@color/neonyellow"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter" />
+
+        <!-- white hollow ring on top -->
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/hollowcircle"
+            android:layout_centerInParent="true"
+            app:tint="@color/coral"
+            android:padding="10dp"/>
+
+        <ImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:scaleType="center"
+            android:src="@drawable/addicon"
+            android:layout_centerInParent="true"
+            app:tint="@color/coral"
+            android:padding="5dp"/>
+
+
+    </RelativeLayout>
+
+
+</RelativeLayout>

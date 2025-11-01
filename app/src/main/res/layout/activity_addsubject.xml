@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/lightpeach"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        >
+
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:src="@drawable/chevron_left"
+            app:tint="@color/coral"
+            android:layout_alignParentLeft="true"
+            android:layout_centerVertical="true"
+            android:scaleType="fitCenter"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add new Subject"
+            android:textSize="26sp"
+            android:fontFamily="@font/nunitosans_bold"
+            android:textColor="@color/coral"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="12dp"
+            android:layout_centerInParent="true"/>
+    </RelativeLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <!-- Choose a Cover -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Choose a Cover"
+            android:fontFamily="@font/nunitosans_bold"
+            android:textColor="@color/coral"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/peachbox"
+            android:padding="15dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:src="@drawable/galleryicon"
+                app:tint="@color/coral"
+                android:contentDescription="Cover Image" />
+        </LinearLayout>
+
+        <!-- Or pick a color -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Or pick a color"
+            android:textColor="@color/coral"
+            android:fontFamily="@font/nunitosans_bold"
+            android:textSize="14sp"
+            android:layout_marginTop="16dp" />
+
+        <!-- Color Circles -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="10dp">
+
+            <View
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:backgroundTint="@color/coral"
+                android:background="@drawable/color_circle" />
+
+            <View
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="@color/lightcoral"
+                android:background="@drawable/color_circle" />
+
+            <View
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="@color/peach"
+                android:background="@drawable/color_circle" />
+
+            <View
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="@color/dullyellow"
+                android:background="@drawable/color_circle" />
+
+            <View
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="@color/neonyellow"
+                android:background="@drawable/color_circle" />
+
+            <View
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="@color/greyblue"
+                android:background="@drawable/color_circle" />
+
+            <View
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="@color/navy"
+                android:background="@drawable/color_circle" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:orientation="vertical">
+        <!-- Subject Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Subject Title"
+            android:fontFamily="@font/nunitosans_bold"
+            android:textColor="@color/coral"
+            android:textSize="14sp"
+            android:layout_marginTop="24dp" />
+
+    <EditText
+        android:id="@+id/subjectTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Subject Name..."
+        android:fontFamily="@font/nunitosans_regular"
+        android:background="@drawable/edittext_bg"
+        android:padding="10dp"
+        android:layout_marginTop="8dp"
+        android:gravity="top|start"
+        android:textSize="14sp"
+        />
+
+
+    <!-- Add Description -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add Description"
+            android:textColor="@color/coral"
+            android:fontFamily="@font/nunitosans_bold"
+            android:textSize="14sp"
+            android:layout_marginTop="20dp" />
+
+    <EditText
+        android:id="@+id/description"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Subject Description..."
+        android:fontFamily="@font/nunitosans_regular"
+        android:background="@drawable/edittext_bg"
+        android:padding="10dp"
+        android:layout_marginTop="8dp"
+        android:gravity="top|start"
+        android:textSize="14sp"
+        />
+
+
+    <!-- Add Button -->
+        <Button
+            android:id="@+id/btnAdd"
+            android:layout_width="120dp"
+            android:layout_height="wrap_content"
+            android:text="Add"
+            android:textColor="@color/neonyellow"
+            android:backgroundTint="@color/coral"
+            android:layout_marginTop="24dp"
+            android:layout_gravity="center"
+            android:fontFamily="@font/nunitosans_bold"
+            />
+    </LinearLayout>
+
+</LinearLayout>
