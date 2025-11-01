@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dullyellow"
+    tools:context=".notifsettings">
+
+    <!-- Back Arrow -->
+    <ImageView
+        android:id="@+id/backArrow"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="25dp"
+        android:src="@drawable/chevron_left"
+        app:tint="@color/coral"
+        android:contentDescription="Back"/>
+
+    <!-- Page Title -->
+    <TextView
+        android:id="@+id/notificationTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Notifications"
+        android:textSize="28sp"
+        android:textColor="@color/coral"
+        android:fontFamily="@font/nunitosans_bold"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="25dp"/>
+
+    <!-- Notifications Setting Card -->
+    <LinearLayout
+        android:id="@+id/notificationCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@drawable/rounded_coral_box"
+        android:backgroundTint="@color/peach"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:layout_marginEnd="30dp"
+        android:gravity="center_vertical"
+        android:layout_below="@id/notificationTitle"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="40dp">
+
+        <!-- Label -->
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Notifications On/Off"
+            android:textColor="#000"
+            android:textSize="20sp"
+            android:paddingTop="23dp"
+            android:paddingBottom="23dp"
+            android:fontFamily="@font/nunitosans_bold"/>
+
+        <!-- Switch -->
+        <Switch
+            android:id="@+id/notificationSwitch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:track="@drawable/switch_track"
+            android:trackTint="@color/grey"
+            android:thumb="@drawable/switch_thumb"
+            android:checked="false"
+            android:showText="false" />
+    </LinearLayout>
+
+</RelativeLayout>

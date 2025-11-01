@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dullyellow"
+    tools:context=".notifsettings">
+
+    <!-- Back Arrow -->
+    <ImageView
+        android:id="@+id/backArrow"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="25dp"
+        android:src="@drawable/chevron_left"
+        app:tint="@color/coral"
+        android:contentDescription="Back"/>
+
+    <!-- Page Title -->
+    <TextView
+        android:id="@+id/notificationTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Focus Mode Options"
+        android:textSize="28sp"
+        android:textColor="@color/coral"
+        android:fontFamily="@font/nunitosans_bold"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="25dp"/>
+
+    <!-- Notifications Setting Card -->
+    <LinearLayout
+        android:id="@+id/notificationCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginEnd="30dp"
+        android:background="@drawable/rounded_coral_box"
+        android:backgroundTint="@color/peach"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:gravity="center_vertical"
+        android:layout_below="@id/notificationTitle"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="40dp">
+
+        <!-- Label -->
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Recieve notification at intervals"
+            android:textColor="#000"
+            android:textSize="18sp"
+            android:paddingTop="23dp"
+            android:paddingBottom="23dp"
+            android:fontFamily="@font/nunitosans_bold"/>
+
+        <Switch
+            android:id="@+id/notificationSwitch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:track="@drawable/switch_track"
+            android:thumb="@drawable/switch_thumb"
+            android:checked="true"
+            android:showText="false" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/notificationCard2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginEnd="30dp"
+        android:background="@drawable/rounded_coral_box"
+        android:backgroundTint="@color/peach"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:gravity="center_vertical"
+        android:layout_below="@id/notificationCard"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="10dp">
+
+        <!-- Label -->
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Disable Intervals"
+            android:textColor="#000"
+            android:textSize="18sp"
+            android:paddingTop="23dp"
+            android:paddingBottom="23dp"
+            android:fontFamily="@font/nunitosans_bold"/>
+
+        <Switch
+            android:id="@+id/notificationSwitch2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:track="@drawable/switch_track"
+            android:thumb="@drawable/switch_thumb"
+            android:checked="true"
+            android:showText="false" />
+
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:id="@+id/notificationCard3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginEnd="30dp"
+        android:background="@drawable/rounded_coral_box"
+        android:backgroundTint="@color/peach"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:gravity="center_vertical"
+        android:layout_below="@id/notificationCard2"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="10dp">
+
+        <!-- Label -->
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Save Incomplete sessions"
+            android:textColor="#000"
+            android:textSize="18sp"
+            android:paddingTop="23dp"
+            android:paddingBottom="23dp"
+            android:fontFamily="@font/nunitosans_bold"/>
+
+        <Switch
+            android:id="@+id/notificationSwitch3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:track="@drawable/switch_track"
+            android:thumb="@drawable/switch_thumb"
+            android:checked="true"
+            android:showText="false" />
+
+    </LinearLayout>
+
+
+</RelativeLayout>

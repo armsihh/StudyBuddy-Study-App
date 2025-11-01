@@ -12,16 +12,34 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.StudyBuddy">
         <activity
-            android:name=".addresource"
+            android:name=".delacc2"
             android:exported="false" />
         <activity
-            android:name=".viewresource"
+            android:name=".delacc1"
             android:exported="false" />
         <activity
-            android:name=".subjectresources"
+            android:name=".focusoptions"
             android:exported="false" />
         <activity
-            android:name=".addsubject"
+            android:name=".security"
+            android:exported="false" />
+        <activity
+            android:name=".notifsettings"
+            android:exported="false" />
+        <activity
+            android:name=".newpassword"
+            android:exported="false" />
+        <activity
+            android:name=".forgotpassword2"
+            android:exported="false" />
+        <activity
+            android:name=".forgotpassword1"
+            android:exported="false" />
+        <activity
+            android:name=".signup"
+            android:exported="false" />
+        <activity
+            android:name=".login"
             android:exported="false" />
         <activity
             android:name=".studysessions"
