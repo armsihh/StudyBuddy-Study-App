@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">StudyBuddy</string>
+    <string name="tapcontinue">Tap anywhere to continue.</string>
+    <string name="focusmodedesc">Focus Mode helps you study better with a built-in timer and calming white noise music, keeping you concentrated and distraction-free.</string>
 </resources>

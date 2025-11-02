@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".focusmode"
+    android:background="@drawable/greybluegradient_45">
+
+    <ImageButton
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:src="@drawable/chevron_left"
+        android:background="@android:color/transparent"
+        app:tint="@color/greyblue"
+        android:layout_margin="20dp"
+        android:scaleType="fitCenter"
+        android:id="@+id/backbtn"
+        ></ImageButton>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Focus Mode"
+        android:textSize="32dp"
+        android:textColor="@color/neonyellow"
+        android:fontFamily="@font/nunitosans_bold"
+        android:layout_below="@id/backbtn"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:id="@+id/focusmodetext"
+        ></TextView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/focusmodetext"
+        android:orientation="vertical"
+        android:layout_marginTop="150dp">
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Session History"
+            android:fontFamily="@font/nunitosans_bold"
+            android:backgroundTint="@color/neonyellow"
+            android:textColor="@color/navy"
+            android:textSize="16sp"
+            android:layout_marginHorizontal="40dp"
+            android:id="@+id/sessionhistorybtn"
+            android:layout_marginBottom="20dp"
+          ></Button>
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="New Session"
+            android:fontFamily="@font/nunitosans_bold"
+            android:backgroundTint="@color/neonyellow"
+            android:textColor="@color/navy"
+            android:textSize="16sp"
+            android:layout_marginHorizontal="40dp"
+            android:id="@+id/newsessionbtn"
+            ></Button>
+
+    </LinearLayout>
+
+</RelativeLayout>

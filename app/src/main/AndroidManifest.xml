@@ -12,6 +12,21 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.StudyBuddy">
         <activity
+            android:name=".focusmodetimer"
+            android:exported="false" />
+        <activity
+            android:name=".focusmodemusic"
+            android:exported="false" />
+        <activity
+            android:name=".focusmodeduration"
+            android:exported="false" />
+        <activity
+            android:name=".focusmodesplash"
+            android:exported="false" />
+        <activity
+            android:name=".focusmode"
+            android:exported="false" />
+        <activity
             android:name=".delacc2"
             android:exported="false" />
         <activity

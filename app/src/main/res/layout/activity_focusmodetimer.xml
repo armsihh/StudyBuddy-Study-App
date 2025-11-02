@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/greybluegradient_180"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_height="wrap_content"
+        android:layout_width="wrap_content"
+        android:id="@+id/sessionTitle"
+        android:text="Focus Session #1"
+        android:textColor="@color/greyblue"
+        android:layout_marginTop="70dp"
+        android:textSize="16sp"
+        android:fontFamily="@font/nunitosans_semibold"
+        android:layout_centerHorizontal="true"/>
+
+    <TextView
+        android:layout_height="wrap_content"
+        android:layout_width="wrap_content"
+        android:id="@+id/timeLeft"
+        android:text="Time Left"
+        android:textSize="14sp"
+        android:textColor="@color/greyblue"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="40dp"/>
+
+    <TextView
+        android:layout_height="wrap_content"
+        android:layout_width="wrap_content"
+        android:id="@+id/timerView"
+        android:text="00:00:00"
+        android:textSize="38sp"
+        android:fontFamily="@font/nunitosans_bold"
+        android:textColor="@color/neonyellow"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="12dp"/>
+
+    <LinearLayout
+        android:id="@+id/pauseResumeGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="30dp">
+
+        <ImageButton
+            android:layout_height="wrap_content"
+            android:layout_width="wrap_content"
+            android:id="@+id/pauseBtn"
+            android:src="@drawable/trashicon"
+            android:background="@android:color/transparent"/>
+
+        <ImageButton
+            android:layout_height="wrap_content"
+            android:layout_width="wrap_content"
+            android:id="@+id/resumeBtn"
+            android:src="@drawable/trashicon"
+            android:layout_marginStart="18dp"
+            android:background="@android:color/transparent"/>
+    </LinearLayout>
+
+    <ImageButton
+        android:layout_height="wrap_content"
+        android:layout_width="wrap_content"
+        android:id="@+id/soundToggle"
+        android:src="@drawable/trashicon"
+        android:background="@android:color/transparent"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="40dp"
+        android:layout_alignParentStart="true"/>
+
+    <ImageView
+        android:layout_height="wrap_content"
+        android:layout_width="wrap_content"
+        android:id="@+id/cuteDino"
+        android:src="@drawable/logodino"
+        app:tint = "@color/neonyellow"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentEnd="true"
+        android:layout_marginBottom="20dp" />
+
+</RelativeLayout>
