@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.StudyBuddy">
         <activity
+            android:name=".calender"
+            android:exported="false" />
+        <activity
             android:name=".taskspage"
             android:exported="false" />
         <activity
