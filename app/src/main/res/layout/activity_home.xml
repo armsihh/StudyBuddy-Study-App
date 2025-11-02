@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/lightcoral"
+    tools:context=".home">
+
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/homenavbar"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="10dp"
+        />
+
+    <ImageView
+        android:id="@+id/dinoIcon"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:src="@drawable/dinotask_1"
+        android:layout_marginStart="15dp"
+        android:scaleX="-1"/>
+     <!--   android:layout_alignEnd="@id/topContainer" />-->
+
+
+    <!-- Top White Rounded Container -->
+    <LinearLayout
+        android:id="@+id/topContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="60dp"
+        android:layout_marginBottom="65dp"
+
+        android:background="@drawable/rounded_coral_box"
+        android:backgroundTint="@color/lightpeach"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Greeting -->
+        <TextView
+            android:id="@+id/greetingText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            android:fontFamily="@font/nunitosans_bold"
+            android:text="What are we studying today, Areej?"
+            android:textColor="@color/coral"
+            android:textSize="25sp" />
+
+        <!-- Motivational Quote Card -->
+        <LinearLayout
+            android:id="@+id/quoteCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/rounded_coral_box"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:fontFamily="@font/nunitosans_bold"
+                android:gravity="center"
+                android:text="Today's Motivational Quote"
+                android:textColor="@color/white"
+                android:textSize="19sp" />
+
+            <TextView
+                android:id="@+id/quoteText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_coral_box"
+                android:backgroundTint="@color/lightcoral"
+                android:fontFamily="@font/nunitosans_bold"
+                android:text="The future belongs to those who believe in the beauty of their dreams\n                                          — Eleanor Roosevelt"
+                android:textColor="@color/white"
+                android:textStyle="italic"
+                android:padding="10dp"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+    <LinearLayout
+        android:id="@+id/remainingTasksCard"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/rounded_coral_box"
+        android:backgroundTint="@color/dullyellow"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <!-- Remaining Tasks Title -->
+        <TextView
+            android:id="@+id/remainingTasksTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
+            android:fontFamily="@font/nunitosans_bold"
+            android:gravity="center"
+            android:text="Remaining Tasks"
+            android:textColor="@color/coral"
+            android:textSize="20sp" />
+
+        <!-- RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/tasksRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false" />
+
+    </LinearLayout>
+    </LinearLayout>
+
+</RelativeLayout>

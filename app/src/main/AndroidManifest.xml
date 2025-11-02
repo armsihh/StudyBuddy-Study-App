@@ -12,6 +12,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.StudyBuddy">
         <activity
+            android:name=".taskspage"
+            android:exported="false" />
+        <activity
+            android:name=".notifspage"
+            android:exported="false" />
+        <activity
+            android:name=".home"
+            android:exported="false" />
+        <activity
             android:name=".delacc2"
             android:exported="false" />
         <activity
