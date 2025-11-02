@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/lightcoral"
+    tools:context=".taskspage">
+
+    <!-- Bottom Navbar -->
+    <ImageView
+        android:id="@+id/bottomNav"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/tasksnavbar"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="10dp"/>
+
+    <!-- Dino Icon Header -->
+    <ImageView
+        android:id="@+id/dinoIcon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/dino4"
+        android:layout_marginTop="5dp"
+        android:layout_marginStart="15dp" />
+
+    <!-- Main White Rounded Container -->
+    <LinearLayout
+        android:id="@+id/mainContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="70dp"
+        android:layout_marginBottom="70dp"
+        android:background="@drawable/rounded_white_box"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <!-- Yellow Inner Box -->
+        <LinearLayout
+            android:id="@+id/innerContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/rounded_coral_box"
+            android:backgroundTint="@color/dullyellow"
+            android:orientation="vertical"
+            android:padding="15dp">
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/tasksTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tasks"
+                android:textSize="25sp"
+                android:textColor="@color/coral"
+                android:fontFamily="@font/nunitosans_bold"
+                android:gravity="center"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- RecyclerView for Tasks -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/tasksRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:nestedScrollingEnabled="false"
+                android:paddingBottom="10dp"/>
+
+            <!-- Add Task Button -->
+            <Button
+                android:id="@+id/addTaskBtn"
+                android:layout_width="140dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center"
+                android:text="Add Task"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                android:fontFamily="@font/nunitosans_bold"
+                android:textColor="@android:color/white"
+                android:backgroundTint="@color/coral"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+               />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>
