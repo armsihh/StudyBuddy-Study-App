@@ -12,6 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.StudyBuddy">
         <activity
+            android:name=".focusmodesessioncomplete"
+            android:exported="false" />
+        <activity
+            android:name=".focusmodenamesession"
+            android:exported="false" />
+        <activity
             android:name=".focusmodetimer"
             android:exported="false" />
         <activity

@@ -13,7 +13,7 @@
         android:src="@drawable/chevron_left"
         android:background="@android:color/transparent"
         app:tint="@color/greyblue"
-        android:layout_margin="20dp"
+        android:layout_margin="10dp"
         android:scaleType="fitCenter"
         android:id="@+id/backbtn"
         ></ImageButton>
