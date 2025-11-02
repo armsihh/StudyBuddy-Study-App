@@ -11,78 +11,49 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.StudyBuddy">
-        <activity
-            android:name=".calender"
-            android:exported="false" />
-        <activity
-            android:name=".taskspage"
-            android:exported="false" />
-        <activity
-            android:name=".notifspage"
-            android:exported="false" />
-        <activity
-            android:name=".home"
-            android:exported="false" />
-        <activity
-            android:name=".delacc2"
-            android:exported="false" />
-        <activity
-            android:name=".delacc1"
-            android:exported="false" />
-        <activity
-            android:name=".focusoptions"
-            android:exported="false" />
-        <activity
-            android:name=".security"
-            android:exported="false" />
-        <activity
-            android:name=".notifsettings"
-            android:exported="false" />
-        <activity
-            android:name=".newpassword"
-            android:exported="false" />
-        <activity
-            android:name=".forgotpassword2"
-            android:exported="false" />
-        <activity
-            android:name=".forgotpassword1"
-            android:exported="false" />
-        <activity
-            android:name=".signup"
-            android:exported="false" />
-        <activity
-            android:name=".login"
-            android:exported="false" />
-        <activity
-            android:name=".addresource"
-            android:exported="false" />
-        <activity
-            android:name=".viewresource"
-            android:exported="false" />
-        <activity
-            android:name=".subjectresources"
-            android:exported="false" />
-        <activity
-            android:name=".addsubject"
-            android:exported="false" />
-        <activity
-            android:name=".studysessions"
-            android:exported="false" />
-        <activity
-            android:name=".subjects"
-            android:exported="false" />
-        <activity
-            android:name=".splashscreen"
-            android:exported="false" />
+
+        <!-- Focus Mode Screens -->
+        <activity android:name=".focusmodesessioncomplete" android:exported="false" />
+        <activity android:name=".focusmodenamesession" android:exported="false" />
+        <activity android:name=".focusmodetimer" android:exported="false" />
+        <activity android:name=".focusmodemusic" android:exported="false" />
+        <activity android:name=".focusmodeduration" android:exported="false" />
+        <activity android:name=".focusmodesplash" android:exported="false" />
+        <activity android:name=".focusmode" android:exported="false" />
+
+        <!-- General App Screens -->
+        <activity android:name=".calender" android:exported="false" />
+        <activity android:name=".taskspage" android:exported="false" />
+        <activity android:name=".notifspage" android:exported="false" />
+        <activity android:name=".home" android:exported="false" />
+        <activity android:name=".delacc2" android:exported="false" />
+        <activity android:name=".delacc1" android:exported="false" />
+        <activity android:name=".focusoptions" android:exported="false" />
+        <activity android:name=".security" android:exported="false" />
+        <activity android:name=".notifsettings" android:exported="false" />
+        <activity android:name=".newpassword" android:exported="false" />
+        <activity android:name=".forgotpassword2" android:exported="false" />
+        <activity android:name=".forgotpassword1" android:exported="false" />
+        <activity android:name=".signup" android:exported="false" />
+        <activity android:name=".login" android:exported="false" />
+        <activity android:name=".addresource" android:exported="false" />
+        <activity android:name=".viewresource" android:exported="false" />
+        <activity android:name=".subjectresources" android:exported="false" />
+        <activity android:name=".addsubject" android:exported="false" />
+        <activity android:name=".studysessions" android:exported="false" />
+        <activity android:name=".subjects" android:exported="false" />
+        <activity android:name=".splashscreen" android:exported="false" />
+
+        <!-- Main Activity -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
     </application>
 
 </manifest>

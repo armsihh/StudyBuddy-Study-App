@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/greybluegradient_45">
+
+    <ImageButton
+        android:id="@+id/backbtn"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:src="@drawable/chevron_left"
+        android:background="@android:color/transparent"
+        app:tint="@color/greyblue"
+        android:layout_margin="10dp"
+        android:scaleType="fitCenter"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true" />
+
+
+    <LinearLayout
+        android:id="@+id/centerBlock"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_centerInParent="true">
+
+    <TextView
+        android:id="@+id/selectGoalTxt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Select your goal for this session."
+        android:textColor="@color/greyblue"
+        android:fontFamily="@font/nunitosans_semibold"
+        android:textSize="18sp"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/backbtn"
+        android:layout_marginVertical="50dp"/>
+
+        <TextView
+            android:id="@+id/focusFor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Focus for"
+            android:textColor="@color/greyblue"
+            android:textSize="22sp"
+            android:fontFamily="@font/nunitosans_bold"
+            android:gravity="center"
+            android:layout_marginBottom="45dp"/>
+
+        <LinearLayout
+            android:id="@+id/timeOptions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:layout_marginVertical="50dp">
+
+
+            <TextView
+                android:id="@+id/min10"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="10 minutes"
+                android:textColor="#80F8FAB4"
+                android:textSize="24sp"
+                android:fontFamily="@font/nunitosans_semibold"
+                android:layout_marginTop="15dp"/>
+            <TextView
+                android:id="@+id/min15"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="15 minutes"
+                android:textColor="@color/neonyellow"
+                android:textSize="32sp"
+                android:fontFamily="@font/nunitosans_bold"
+                android:layout_marginTop="15dp"/>
+
+            <TextView
+                android:id="@+id/min20"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="20 minutes"
+                android:textColor="#80F8FAB4"
+                android:textSize="24sp"
+                android:fontFamily="@font/nunitosans_semibold"
+                android:layout_marginTop="15dp"/>
+        </LinearLayout>
+
+
+    <Button
+        android:id="@+id/nextBtn"
+        android:layout_width="140dp"
+        android:layout_height="50dp"
+        android:text="Next"
+        android:fontFamily="@font/nunitosans_bold"
+        android:textColor="@color/navy"
+        android:backgroundTint="@color/neonyellow"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginVertical="40dp"/>
+
+    </LinearLayout>
+</RelativeLayout>
