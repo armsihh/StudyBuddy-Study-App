@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/lightcoral"
+    tools:context=".notifspage">
+
+    <!-- Dino Icon -->
+    <ImageView
+        android:id="@+id/dinoIcon"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:src="@drawable/dino3"
+        android:layout_alignParentRight="true"
+        android:layout_marginEnd="15dp" />
+
+    <!-- Main Rounded Container -->
+    <LinearLayout
+        android:id="@+id/mainContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="60dp"
+        android:layout_marginBottom="70dp"
+        android:background="@drawable/rounded_coral_box"
+        android:backgroundTint="@color/lightpeach"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/notificationTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Notifications"
+            android:textSize="26sp"
+            android:textColor="@color/coral"
+            android:layout_gravity="center"
+            android:fontFamily="@font/nunitosans_bold"
+            android:layout_marginBottom="15dp" />
+
+        <!-- DONE RECENTLY Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Done Recently"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/grey"
+            android:layout_marginTop="15dp"
+            android:textSize="20sp"
+            android:fontFamily="@font/nunitosans_bold"
+            android:layout_marginBottom="8dp"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerDone"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:layout_marginStart="10dp"
+            android:nestedScrollingEnabled="true"
+            android:paddingBottom="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Due Soon"
+            android:textColor="@color/grey"
+            android:textSize="20sp"
+            android:layout_marginStart="10dp"
+            android:fontFamily="@font/nunitosans_bold"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="8dp"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerDueSoon"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:layout_marginStart="10dp"
+            android:nestedScrollingEnabled="true"
+            android:paddingBottom="8dp" />
+
+        <!-- YOU MISSED Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="You Missed"
+            android:textColor="@color/grey"
+            android:textSize="20sp"
+            android:layout_marginStart="10dp"
+            android:fontFamily="@font/nunitosans_bold"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="8dp"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerMissed"
+            android:layout_width="match_parent"
+            android:layout_marginStart="10dp"
+            android:layout_height="150dp"
+            android:nestedScrollingEnabled="true"
+            android:paddingBottom="8dp" />
+
+    </LinearLayout>
+
+    <!-- Bottom Navbar -->
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/notifnavbar"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="10dp"
+        />
+
+</RelativeLayout>

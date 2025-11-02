@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="60dp"
+    android:background="@drawable/rounded_coral_box"
+    android:backgroundTint="@color/neonyellow"
+
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="12dp"
+    android:layout_marginBottom="10dp">
+
+    <!-- Left Circle -->
+    <ImageView
+        android:id="@+id/taskCheckIcon"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_margin="20dp"
+        android:src="@drawable/ellipse_3"
+        android:layout_marginEnd="12dp"/>
+
+    <!-- Task Title -->
+    <TextView
+        android:id="@+id/taskTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Sample Task"
+        android:textSize="18sp"
+        android:textColor="@color/coral"
+        android:fontFamily="@font/nunitosans_bold"/>
+
+    <!-- Edit Icon -->
+    <ImageView
+        android:id="@+id/editTaskIcon"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:src="@drawable/pencil"/>
+</LinearLayout>
