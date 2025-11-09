@@ -8,6 +8,7 @@
     tools:context=".studysessions"
     android:orientation="vertical">
 
+
     <!-- Coral top bar -->
     <RelativeLayout
         android:id="@+id/topBar"

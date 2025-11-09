@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:elevation="3dp"
+    android:padding="15dp">
+
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/studysessionshape"
+        android:backgroundTint="@color/black"
+        android:paddingVertical="20dp">
+        <TextView
+            android:id="@+id/sessionName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="My session"
+            android:textColor="@color/neonyellow"
+            android:textSize="20sp"
+            android:fontFamily="@font/nunitosans_bold"
+            android:layout_alignParentStart="true"
+            android:layout_marginLeft="20dp"/>
+
+        <TextView
+            android:id="@+id/timefocusedTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentLeft="true"
+            android:layout_below="@id/sessionName"
+            android:text="Material Added:"
+            android:textColor="@android:color/white"
+            android:textSize="13sp"
+            android:fontFamily="@font/nunitosans_regular"
+            android:layout_marginLeft="20dp"/>
+
+        <TextView
+            android:id="@+id/timefocused"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_below="@id/sessionName"
+            android:text="00:25:00"
+            android:textColor="@android:color/white"
+            android:textSize="13sp"
+            android:fontFamily="@font/nunitosans_regular"
+            android:layout_marginRight="20dp"/>
+
+        <TextView
+            android:id="@+id/statusTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Status:"
+            android:textColor="@android:color/white"
+            android:fontFamily="@font/nunitosans_regular"
+            android:layout_alignParentLeft="true"
+            android:layout_below="@id/timefocusedTxt"
+            android:textSize="12sp"
+            android:layout_marginLeft="20dp"/>
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Completed"
+            android:textColor="@android:color/white"
+            android:fontFamily="@font/nunitosans_regular"
+            android:layout_alignParentRight="true"
+            android:layout_below="@id/timefocusedTxt"
+            android:textSize="12sp"
+            android:layout_marginRight="20dp"/>
+
+        <TextView
+            android:id="@+id/breakstakenTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentLeft="true"
+            android:layout_below="@id/statusTxt"
+            android:text="Material Added:"
+            android:textColor="@android:color/white"
+            android:textSize="13sp"
+            android:fontFamily="@font/nunitosans_regular"
+            android:layout_marginLeft="20dp"/>
+
+        <TextView
+            android:id="@+id/breakstaken"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_below="@id/statusTxt"
+            android:text="1"
+            android:textColor="@android:color/white"
+            android:textSize="13sp"
+            android:fontFamily="@font/nunitosans_regular"
+            android:layout_marginRight="20dp"/>
+
+        <TextView
+            android:id="@+id/dateTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentLeft="true"
+            android:layout_below="@id/breakstakenTxt"
+            android:text="Material Added:"
+            android:textColor="@android:color/white"
+            android:textSize="13sp"
+            android:fontFamily="@font/nunitosans_regular"
+            android:layout_marginLeft="20dp"/>
+
+        <TextView
+            android:id="@+id/date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_below="@id/breakstakenTxt"
+            android:text="12/10/2025"
+            android:textColor="@android:color/white"
+            android:textSize="13sp"
+            android:fontFamily="@font/nunitosans_regular"
+            android:layout_marginRight="20dp"/>
+
+
+    </RelativeLayout>
+</LinearLayout>

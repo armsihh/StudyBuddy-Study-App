@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".focusmodesessionhistory"
+    android:background="@drawable/greybluegradient_45">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:layout_alignParentBottom="true"
+        android:id="@+id/clearBtn"
+        android:background="@color/navy"
+        android:gravity="center"
+        >
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Clear"
+            android:textColor="@color/brightred"
+            android:fontFamily="@font/nunitosans_bold"
+            android:textSize="24dp"
+            />
+    </LinearLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="75dp"
+        android:layout_alignParentTop="true"
+        android:id="@+id/topBar"
+        android:orientation="horizontal"
+        android:layout_margin="15dp"
+        >
+        <ImageButton
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:src="@drawable/chevron_left"
+            android:background="@android:color/transparent"
+            app:tint="@color/greyblue"
+            android:layout_margin="10dp"
+            android:scaleType="fitCenter"
+            android:id="@+id/backbtn"
+            android:layout_alignParentLeft="true"
+            android:layout_centerVertical="true"
+            />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Session History"
+            android:textColor="@color/neonyellow"
+            android:fontFamily="@font/nunitosans_bold"
+            android:textSize="32sp"
+            android:layout_centerInParent="true"
+            />
+
+    </RelativeLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/topBar"
+        android:layout_above="@id/clearBtn"
+        android:id="@+id/rv"
+        />
+
+
+
+</RelativeLayout>

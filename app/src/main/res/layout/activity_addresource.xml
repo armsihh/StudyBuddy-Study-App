@@ -23,7 +23,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/chevron_left"
-                android:tint="#E57373" />
+                app:tint="#E57373" />
 
             <TextView
                 android:layout_width="match_parent"
@@ -101,7 +101,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Add Resource"
-            android:textColor="#FFF"
+            android:textColor="@color/coral"
             android:backgroundTint="#F48B74"
             android:layout_marginTop="24dp" />
     </LinearLayout>
