@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.StudyBuddy">
         <activity
+            android:name=".editprofile"
+            android:exported="false" />
+        <activity
             android:name=".EditTask"
             android:exported="false" />
         <activity
