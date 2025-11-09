@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/neonyellow"
+    android:padding="16dp">
+
+    <!-- Back Arrow -->
+    <ImageView
+        android:id="@+id/ivBack"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:src="@drawable/chevron_left"
+        app:tint="@color/coral"
+        android:layout_marginTop="6dp"
+        android:layout_alignParentStart="true" />
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/tvAddTaskTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Add Task"
+        android:textColor="@color/coral"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/nunitosans_bold"
+        android:layout_marginTop="6dp"
+        android:layout_centerHorizontal="true" />
+
+    <!-- Scrollable Content -->
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/tvAddTaskTitle"
+        android:layout_marginTop="15dp"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Task Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Task Title"
+                android:textColor="@color/coral"
+                android:layout_marginTop="12dp"
+                android:layout_marginStart="8dp"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:fontFamily="@font/nunitosans_regular" />
+
+            <EditText
+                android:id="@+id/etNewPhone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_coral_box"
+                android:backgroundTint="@color/white"
+                android:textColor="@color/maroontint"
+                android:textSize="14sp"
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="17dp"
+                android:layout_marginTop="6dp"
+                android:hint="Enter Task Name..."
+                android:inputType="phone" />
+
+            <!-- Description -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add Description"
+                android:textColor="@color/coral"
+                android:layout_marginTop="18dp"
+                android:textStyle="bold"
+                android:layout_marginStart="8dp"
+                android:textSize="15sp"
+                android:fontFamily="@font/nunitosans_regular" />
+
+            <EditText
+                android:id="@+id/desc"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:background="@drawable/rounded_coral_box"
+                android:backgroundTint="@color/white"
+                android:textColor="@color/maroontint"
+                android:textSize="14sp"
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="17dp"
+                android:layout_marginTop="6dp"
+                android:hint="Enter Description ..."
+                android:inputType="phone" />
+
+
+            <!-- Due Date -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Due Date"
+                android:textColor="@color/coral"
+                android:layout_marginTop="18dp"
+                android:layout_marginStart="8dp"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:fontFamily="@font/nunitosans_regular" />
+
+            <EditText
+                android:id="@+id/Duedate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_coral_box"
+                android:backgroundTint="@color/white"
+                android:textColor="@color/maroontint"
+                android:textSize="14sp"
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="17dp"
+                android:layout_marginTop="6dp"
+                android:hint="DD/MM/YYYY"
+                android:inputType="phone" />
+
+            <!-- Due Time -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Due Time"
+                android:textColor="@color/coral"
+                android:layout_marginTop="18dp"
+                android:textStyle="bold"
+                android:layout_marginStart="8dp"
+                android:textSize="15sp"
+                android:fontFamily="@font/nunitosans_regular" />
+
+            <EditText
+                android:id="@+id/DueTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_coral_box"
+                android:backgroundTint="@color/white"
+                android:textColor="@color/maroontint"
+                android:textSize="14sp"
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="17dp"
+                android:layout_marginTop="6dp"
+                android:hint="00:00"
+                android:inputType="phone" />
+
+        </LinearLayout>
+    </ScrollView>
+    <Button
+        android:id="@+id/btnUpdatePhone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+      android:layout_centerInParent="true"
+        android:backgroundTint="@color/lightcoral"
+        android:text="Save"
+        android:textColor="@color/neonyellow"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:paddingVertical="10dp"
+        android:paddingHorizontal="40dp"
+        android:layout_marginBottom="15dp" />
+</RelativeLayout>
