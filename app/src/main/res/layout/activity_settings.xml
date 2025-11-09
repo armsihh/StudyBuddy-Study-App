@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFD0B0"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingVertical="16dp"
+        android:paddingHorizontal="15dp">
+
+        <!-- Header -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="8dp">
+
+            <ImageButton
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:src="@drawable/chevron_left"
+                android:background="@android:color/transparent"
+                app:tint="@color/coral"
+                android:layout_margin="10dp"
+                android:scaleType="fitCenter"
+                android:id="@+id/backbtn"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                />
+
+            <!-- Greeting -->
+            <TextView
+                android:id="@+id/tvSettings"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Settings"
+                android:textColor="@color/coral"
+                android:textSize="26sp"
+                android:layout_marginBottom="16dp"
+                android:layout_centerInParent="true"
+                android:fontFamily="@font/nunitosans_bold"/>
+        </RelativeLayout>
+
+        <!-- General Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/studysessionshape"
+            android:padding="20dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="@color/lightpeach">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="General"
+                android:textStyle="bold"
+                android:textColor="@color/lightcoral"
+                android:textSize="18sp"
+                android:layout_marginBottom="8dp"
+                android:fontFamily="@font/nunitosans_bold"/>
+
+            <!-- Option 1 -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/resource_item_bg"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="@color/dullyellow"
+                android:clipToOutline="true">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Account Settings"
+                    android:textColor="@color/coral"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/nunitosans_bold"/>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/chevron_right"
+                    app:tint="@color/coral"
+                    android:layout_alignParentEnd="true"
+                    android:id="@+id/acctSettingsBtn"/>
+            </RelativeLayout>
+
+            <!-- Option 2 -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/resource_item_bg"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="@color/dullyellow"
+                android:clipToOutline="true">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Notifications"
+                    android:textColor="@color/coral"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/nunitosans_bold"/>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/chevron_right"
+                    app:tint="@color/coral"
+                    android:layout_alignParentEnd="true"
+                    android:id="@+id/notifsBtn"/>
+            </RelativeLayout>
+
+            <!-- Option 3 -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/resource_item_bg"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="@color/dullyellow"
+                android:clipToOutline="true">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Security"
+                    android:textColor="@color/coral"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/nunitosans_bold"/>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/chevron_right"
+                    app:tint="@color/coral"
+                    android:layout_alignParentEnd="true"
+                    android:id="@+id/securityBtn"/>
+            </RelativeLayout>
+
+            <!-- Option 4 -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/resource_item_bg"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="@color/dullyellow"
+                android:clipToOutline="true">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Focus Mode"
+                    android:textColor="@color/coral"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/nunitosans_bold"/>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/chevron_right"
+                    app:tint="@color/coral"
+                    android:layout_alignParentEnd="true"
+                    android:id="@+id/focusModeBtn"/>
+            </RelativeLayout>
+
+        </LinearLayout>
+
+        <!-- Danger Zone -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/studysessionshape"
+            android:backgroundTint="@color/lightpeach"
+            android:padding="20dp"
+            android:layout_marginTop="16dp"
+            android:clipToOutline="true">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Danger Zone"
+                android:textStyle="bold"
+                android:textColor="@color/brightred"
+                android:layout_marginBottom="8dp"
+                android:textSize="18sp"
+                android:fontFamily="@font/nunitosans_bold"/>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/resource_item_bg"
+                android:padding="12dp"
+                android:backgroundTint="@color/dullyellow">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Delete My Account"
+                    android:textColor="@color/coral"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/nunitosans_bold"/>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/chevron_right"
+                    app:tint="@color/coral"
+                    android:layout_alignParentEnd="true"
+                    android:id="@+id/deleteacctBtn"/>
+            </RelativeLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
