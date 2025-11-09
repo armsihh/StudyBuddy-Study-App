@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/peach"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- Header -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:padding="10dp">
+
+            <ImageButton
+                android:id="@+id/backbtn"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:src="@drawable/chevron_left"
+                android:background="@android:color/transparent"
+                app:tint="@color/coral"
+                android:scaleType="fitCenter"
+                android:layout_alignParentStart="true" />
+
+            <TextView
+                android:id="@+id/tvAnalytics"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Analytics"
+                android:textColor="@color/coral"
+                android:textSize="24sp"
+                android:gravity="center"
+                android:fontFamily="@font/nunitosans_bold"
+                android:layout_centerVertical="true" />
+        </RelativeLayout>
+
+        <!-- Pie Chart Section -->
+        <RelativeLayout
+            android:id="@+id/chartCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="20dp"
+            android:layout_margin="20dp"
+            android:background="@drawable/studysessionshape"
+            android:backgroundTint="@color/dullyellow">
+
+            <!-- Centered Pie Chart -->
+            <ImageView
+                android:id="@+id/pieChart"
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                android:src="@drawable/sample_piechart"
+                android:layout_centerHorizontal="true"
+                android:contentDescription="Pie Chart"
+                android:layout_marginBottom="10dp"/>
+
+            <!-- Legend (left aligned vertically centered) -->
+            <LinearLayout
+                android:id="@+id/legendLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="25dp"
+                android:layout_below="@id/pieChart">
+
+                <!-- Completed -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
+
+                    <View
+                        android:layout_width="40dp"
+                        android:layout_height="10dp"
+                        android:background="@color/green" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Completed"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/nunitosans_semibold"
+                        android:textColor="@color/coral"
+                        android:layout_marginStart="8dp" />
+                </LinearLayout>
+
+                <!-- Missed -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <View
+                        android:layout_width="40dp"
+                        android:layout_height="10dp"
+                        android:background="@color/lightcoral" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Missed"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/nunitosans_semibold"
+                        android:textColor="@color/coral"
+                        android:layout_marginStart="8dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </RelativeLayout>
+
+
+        <!-- Tasks Completed / Missed -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginBottom="20dp"
+            android:weightSum="2">
+
+            <!-- Completed -->
+            <RelativeLayout
+                android:id="@+id/completedCard"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/studysessionshape"
+                android:backgroundTint="@color/lightcoral">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/taskscomplete_icon"
+                        />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="125"
+                        android:textColor="@color/neonyellow"
+                        android:textSize="24sp"
+                        android:fontFamily="@font/nunitosans_bold"
+                        android:layout_marginVertical="5dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tasks Completed"
+                        android:textColor="@color/neonyellow"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/nunitosans_bold" />
+                </LinearLayout>
+            </RelativeLayout>
+
+            <!-- Missed -->
+            <RelativeLayout
+                android:id="@+id/missedCard"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/studysessionshape"
+                android:backgroundTint="@color/coral">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/tasksmissed_icon"
+                        />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="23"
+                        android:textColor="@color/neonyellow"
+                        android:textSize="24sp"
+                        android:fontFamily="@font/nunitosans_bold"
+                        android:layout_marginVertical="5dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tasks Missed"
+                        android:textColor="@color/neonyellow"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/nunitosans_bold" />
+                </LinearLayout>
+            </RelativeLayout>
+        </LinearLayout>
+
+        <!-- Stats Grid -->
+        <GridLayout
+            android:id="@+id/gridStats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:alignmentMode="alignMargins"
+            android:useDefaultMargins="true"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginBottom="30dp"
+            android:gravity="center_horizontal"
+            >
+
+            <!-- Total Subjects -->
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_columnWeight="1"
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/studysessionshape"
+                android:backgroundTint="@color/neonyellow"
+                android:layout_marginBottom="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:padding="20dp">
+
+                    <RelativeLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        >
+                    <!-- Icon -->
+                    <ImageView
+                        android:id="@+id/iconSubjects"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/analytics_subjectsadded"
+                        app:tint="@color/black"
+                        android:layout_marginEnd="5dp"
+                        android:layout_centerVertical="true"/>
+
+                    <!-- Text Stack -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:layout_toRightOf="@id/iconSubjects">
+
+                        <TextView
+                            android:id="@+id/tvSubjectsCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="8"
+                            android:textSize="24sp"
+                            android:textColor="@color/coral"
+                            android:fontFamily="@font/nunitosans_bold" />
+
+                        <TextView
+                            android:id="@+id/tvSubjectsLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Total Subjects Added"
+                            android:textSize="14sp"
+                            android:textColor="@color/coral"
+                            android:fontFamily="@font/nunitosans_semibold"
+                            android:gravity="center_horizontal" />
+
+                    </LinearLayout>
+                    </RelativeLayout>
+                </LinearLayout>
+            </RelativeLayout>
+
+
+            <!-- Total Focus Sessions -->
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_columnWeight="1"
+                android:layout_marginStart="5dp"
+                android:background="@drawable/studysessionshape"
+                android:backgroundTint="@color/neonyellow"
+                android:layout_marginBottom="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:padding="20dp">
+
+                    <RelativeLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+
+                        >
+                        <!-- Icon -->
+                        <ImageView
+                            android:id="@+id/focussessionsicon"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/analytics_focussessions"
+                            app:tint="@color/black"
+                            android:layout_marginEnd="5dp"
+                            android:layout_centerVertical="true"/>
+
+                        <!-- Text Stack -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal"
+                            android:layout_toRightOf="@id/focussessionsicon">
+
+                            <TextView
+                                android:id="@+id/tvFocusSessionCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="123"
+                                android:textSize="24sp"
+                                android:textColor="@color/coral"
+                                android:fontFamily="@font/nunitosans_bold" />
+
+                            <TextView
+                                android:id="@+id/tvFocusSessionLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Total Focus Sessions"
+                                android:textSize="14sp"
+                                android:textColor="@color/coral"
+                                android:fontFamily="@font/nunitosans_semibold"
+                                android:gravity="center_horizontal" />
+
+                        </LinearLayout>
+                    </RelativeLayout>
+                </LinearLayout>
+            </RelativeLayout>
+
+            <!-- Total Materials -->
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_columnWeight="1"
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/studysessionshape"
+                android:backgroundTint="@color/neonyellow">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:padding="20dp">
+
+                    <RelativeLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+
+                        >
+                        <!-- Icon -->
+                        <ImageView
+                            android:id="@+id/iconMaterials"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/analytics_totalmaterial"
+                            app:tint="@color/black"
+                            android:layout_marginEnd="5dp"
+                            android:layout_centerVertical="true"/>
+
+                        <!-- Text Stack -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal"
+                            android:layout_toRightOf="@id/iconMaterials">
+
+                            <TextView
+                                android:id="@+id/tvMaterialCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="34"
+                                android:textSize="24sp"
+                                android:textColor="@color/coral"
+                                android:fontFamily="@font/nunitosans_bold" />
+
+                            <TextView
+                                android:id="@+id/tvMaterialLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Total Material Added"
+                                android:textSize="14sp"
+                                android:textColor="@color/coral"
+                                android:fontFamily="@font/nunitosans_semibold"
+                                android:gravity="center_horizontal" />
+
+                        </LinearLayout>
+                    </RelativeLayout>
+                </LinearLayout>
+            </RelativeLayout>
+
+            <!-- Focus Time -->
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_columnWeight="1"
+                android:layout_marginStart="5dp"
+                android:background="@drawable/studysessionshape"
+                android:backgroundTint="@color/neonyellow"
+                >
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:padding="20dp">
+
+                    <RelativeLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+
+                        >
+                        <!-- Icon -->
+                        <ImageView
+                            android:id="@+id/iconFocusTime"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/analytics_totalfocustime"
+                            app:tint="@color/black"
+                            android:layout_marginEnd="5dp"
+                            android:layout_centerVertical="true"/>
+
+                        <!-- Text Stack -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal"
+                            android:layout_toRightOf="@id/iconFocusTime">
+
+                            <TextView
+                                android:id="@+id/tvFocusTimeCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="13:00:23"
+                                android:textSize="24sp"
+                                android:textColor="@color/coral"
+                                android:fontFamily="@font/nunitosans_bold" />
+
+                            <TextView
+                                android:id="@+id/tvFocusTimeLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Total Focus Time"
+                                android:textSize="14sp"
+                                android:textColor="@color/coral"
+                                android:fontFamily="@font/nunitosans_semibold"
+                                android:gravity="center_horizontal" />
+
+                        </LinearLayout>
+                    </RelativeLayout>
+                </LinearLayout>
+            </RelativeLayout>
+        </GridLayout>
+    </LinearLayout>
+</ScrollView>
