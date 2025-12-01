@@ -1,15 +1,24 @@
 package com.i230786i230504.studybuddy
 
+import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.os.Handler
+import android.os.Looper
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 
 class splashscreen : AppCompatActivity() {
+
+    //5 sec
+    private val SPLASH_TIMEOUT: Long = 5000
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_splashscreen)
+
+        Handler(Looper.getMainLooper()).postDelayed({
+            val intent = Intent(this@splashscreen, login::class.java)
+            startActivity(intent)
+            finish()
+        }, SPLASH_TIMEOUT)
     }
 }

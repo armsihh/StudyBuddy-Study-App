@@ -18,7 +18,7 @@
         android:layout_centerHorizontal="true"
         android:text="Welcome To"
         android:id="@+id/welcometxt"
-        android:layout_marginTop=""
+        android:layout_marginTop="0dp"
         ></TextView>
 
     <TextView
