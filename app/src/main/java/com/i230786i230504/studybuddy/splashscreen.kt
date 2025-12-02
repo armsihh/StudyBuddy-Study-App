@@ -9,7 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 class splashscreen : AppCompatActivity() {
 
     //5 sec
-    private val SPLASH_TIMEOUT: Long = 5000
+    private val SPLASH_TIMEOUT: Long = 2000
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

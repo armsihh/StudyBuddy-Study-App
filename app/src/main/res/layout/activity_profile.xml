@@ -135,8 +135,7 @@
                     android:layout_width="65dp"
                     android:layout_height="75dp"
                     android:scaleType="fitCenter"
-                    android:src="@drawable/logodino"
-                    app:tint="@color/lightcoral"
+                    android:src="@drawable/coraldino"
                     android:layout_centerInParent="true"/>
                     <de.hdodenhof.circleimageview.CircleImageView
                         android:layout_width="100dp"

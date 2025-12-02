@@ -2,6 +2,7 @@ package com.i230786i230504.studybuddy
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
@@ -88,6 +89,7 @@ class signup : AppCompatActivity() {
                 },
                 { error ->
                     Toast.makeText(this, "Network Error: ${error.message}", Toast.LENGTH_LONG).show()
+                    Log.e("Volley Error", error.toString())
                 }
             ) {
                 override fun getParams(): MutableMap<String, String> {
