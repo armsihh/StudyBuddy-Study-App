@@ -7,7 +7,8 @@
     tools:context=".focusmodesplash"
     android:background="@drawable/greybluegradient_45"
     android:orientation="vertical"
-    android:gravity="center">
+    android:gravity="center"
+    android:id="@+id/root_layout">
 
     <TextView
         android:layout_width="wrap_content"
@@ -54,7 +55,8 @@
         android:text="@string/tapcontinue"
         android:textColor="@color/neonyellow"
         android:textSize="16sp"
-        android:fontFamily="@font/nunitosans_semibold">
+        android:fontFamily="@font/nunitosans_semibold"
+        android:id="@+id/tapcontinue">
 
     </TextView>
 

@@ -2,6 +2,7 @@ package com.i230786i230504.studybuddy
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -10,8 +11,6 @@ import androidx.appcompat.app.AppCompatActivity
 import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
-import com.i230786i230504.studybuddy.BaseURL
-import com.i230786i230504.studybuddy.SessionManager
 import org.json.JSONObject
 
 class login : AppCompatActivity() {
@@ -29,19 +28,14 @@ class login : AppCompatActivity() {
         val loginButton = findViewById<Button>(R.id.loginButton)
         val signUpText = findViewById<TextView>(R.id.signUpText)
 
-        // Go to Signup page
         signUpText.setOnClickListener {
-            val intent = Intent(this, signup::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, signup::class.java))
         }
 
-        // Login action
         loginButton.setOnClickListener {
-
             val e = email.text.toString().trim()
             val p = password.text.toString().trim()
 
-            // ----------- VALIDATION -----------
             if (e.isEmpty() || p.isEmpty()) {
                 Toast.makeText(this, "Please fill all fields!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
@@ -58,16 +52,14 @@ class login : AppCompatActivity() {
                 Request.Method.POST, url,
                 { response ->
                     val json = JSONObject(response)
-
                     if (json.getString("status") == "success") {
-                        sessionManager.saveUser(e)
+                        val userId = json.getString("user_id")
+                        sessionManager.saveUser(e, userId)
+                        Log.d("Login", "User ID saved: $userId")
+
                         Toast.makeText(this, "Login successful!", Toast.LENGTH_LONG).show()
-
-                        // TODO: Replace HomeActivity with your main page
-                        val intent = Intent(this, home::class.java)
-                        startActivity(intent)
+                        startActivity(Intent(this, studysessions::class.java))
                         finish()
-
                     } else {
                         Toast.makeText(this, json.getString("message"), Toast.LENGTH_LONG).show()
                     }
@@ -77,10 +69,10 @@ class login : AppCompatActivity() {
                 }
             ) {
                 override fun getParams(): MutableMap<String, String> {
-                    val params = HashMap<String, String>()
-                    params["email"] = e
-                    params["password"] = p
-                    return params
+                    return hashMapOf(
+                        "email" to e,
+                        "password" to p
+                    )
                 }
             }
 

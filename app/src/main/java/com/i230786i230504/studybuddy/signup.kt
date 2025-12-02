@@ -11,8 +11,6 @@ import androidx.appcompat.app.AppCompatActivity
 import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
-import com.i230786i230504.studybuddy.BaseURL
-import com.i230786i230504.studybuddy.SessionManager
 import org.json.JSONObject
 
 class signup : AppCompatActivity() {
@@ -43,31 +41,26 @@ class signup : AppCompatActivity() {
             val p = phone.text.toString().trim()
             val pass = password.text.toString().trim()
 
-            // ---------- VALIDATION ----------
             if (f.isEmpty() || l.isEmpty() || e.isEmpty() || d.isEmpty() || p.isEmpty() || pass.isEmpty()) {
                 Toast.makeText(this, "Please fill all fields!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            // Optional: Email format check
             if (!android.util.Patterns.EMAIL_ADDRESS.matcher(e).matches()) {
                 Toast.makeText(this, "Enter a valid email!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            // Optional: Phone number check
             if (p.length < 10) {
                 Toast.makeText(this, "Phone number too short!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            // Optional: Password strength
             if (pass.length < 6) {
                 Toast.makeText(this, "Password must be at least 6 characters!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            // ---------- IF VALID, EXECUTE VOLLEY REQUEST ----------
             val url = BaseURL.BASE_URL + "signup.php"
 
             val request = object : StringRequest(
@@ -77,12 +70,12 @@ class signup : AppCompatActivity() {
                     val status = json.getString("status")
 
                     if (status == "success") {
-                        sessionManager.saveUser(e)
-                        Toast.makeText(this, "Registered Successfully!", Toast.LENGTH_LONG).show()
-                        val intent = Intent(this, home::class.java)
-                        startActivity(intent)
-                        finish()
+                        val userId = json.getString("user_id")
+                        sessionManager.saveUser(e, userId)
 
+                        Toast.makeText(this, "Registered Successfully!", Toast.LENGTH_LONG).show()
+                        startActivity(Intent(this, home::class.java))
+                        finish()
                     } else {
                         Toast.makeText(this, json.getString("message"), Toast.LENGTH_LONG).show()
                     }
@@ -93,19 +86,18 @@ class signup : AppCompatActivity() {
                 }
             ) {
                 override fun getParams(): MutableMap<String, String> {
-                    val params = HashMap<String, String>()
-                    params["first_name"] = f
-                    params["last_name"] = l
-                    params["email"] = e
-                    params["dob"] = d
-                    params["phone"] = p
-                    params["password"] = pass
-                    return params
+                    return hashMapOf(
+                        "first_name" to f,
+                        "last_name" to l,
+                        "email" to e,
+                        "dob" to d,
+                        "phone" to p,
+                        "password" to pass
+                    )
                 }
             }
 
             Volley.newRequestQueue(this).add(request)
         }
-
     }
 }

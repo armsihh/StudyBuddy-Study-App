@@ -21,5 +21,12 @@
         <item name="android:fontFamily">@font/nunitosans_bold</item>
     </style>
 
+    <style name="NumberPickerTheme">
+        <item name="android:textColor">@color/neonyellow</item>
+        <item name="android:fontFamily">@font/nunitosans_bold</item>
+        <item name="android:textSize">22sp</item>
+    </style>
+
+
 
 </resources>

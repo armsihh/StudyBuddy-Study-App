@@ -49,47 +49,19 @@
             android:gravity="center"
             android:layout_marginBottom="45dp"/>
 
-        <LinearLayout
-            android:id="@+id/timeOptions"
+        <NumberPicker
+            android:id="@+id/timePicker"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:layout_marginVertical="50dp">
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp"
+            android:descendantFocusability="blocksDescendants"
+            android:layout_gravity="center"
+            android:theme="@style/NumberPickerTheme"/>
 
 
-            <TextView
-                android:id="@+id/min10"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="10 minutes"
-                android:textColor="#80F8FAB4"
-                android:textSize="24sp"
-                android:fontFamily="@font/nunitosans_semibold"
-                android:layout_marginTop="15dp"/>
-            <TextView
-                android:id="@+id/min15"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="15 minutes"
-                android:textColor="@color/neonyellow"
-                android:textSize="32sp"
-                android:fontFamily="@font/nunitosans_bold"
-                android:layout_marginTop="15dp"/>
 
-            <TextView
-                android:id="@+id/min20"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="20 minutes"
-                android:textColor="#80F8FAB4"
-                android:textSize="24sp"
-                android:fontFamily="@font/nunitosans_semibold"
-                android:layout_marginTop="15dp"/>
-        </LinearLayout>
-
-
-    <Button
+        <Button
         android:id="@+id/nextBtn"
         android:layout_width="140dp"
         android:layout_height="50dp"

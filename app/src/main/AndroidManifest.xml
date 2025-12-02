@@ -128,13 +128,16 @@
             android:exported="false" />
         <activity
             android:name=".studysessions"
-            android:exported="false" />
+            android:exported="true" >
+
+        </activity>
         <activity
             android:name=".subjects"
             android:exported="false" />
         <activity
             android:name=".splashscreen"
             android:exported="true" >
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

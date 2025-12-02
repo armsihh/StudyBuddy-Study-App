@@ -40,45 +40,16 @@
             android:layout_marginHorizontal="100dp"
             android:textAlignment="center"/>
 
-        <LinearLayout
-            android:id="@+id/trackoptions"
+        <NumberPicker
+            android:id="@+id/trackPicker"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:layout_marginVertical="50dp">
+            android:descendantFocusability="blocksDescendants"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp"
+            android:theme="@style/NumberPickerTheme"/>
 
-
-            <TextView
-                android:id="@+id/t1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Track 1"
-                android:textColor="#80F8FAB4"
-                android:textSize="24sp"
-                android:fontFamily="@font/nunitosans_semibold"
-                android:layout_marginTop="15dp"/>
-            <TextView
-                android:id="@+id/t2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Track 2"
-                android:textColor="@color/neonyellow"
-                android:textSize="32sp"
-                android:fontFamily="@font/nunitosans_bold"
-                android:layout_marginTop="15dp"/>
-
-            <TextView
-                android:id="@+id/t3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Track 3"
-                android:textColor="#80F8FAB4"
-                android:textSize="24sp"
-                android:fontFamily="@font/nunitosans_semibold"
-                android:layout_marginTop="15dp"/>
-
-        </LinearLayout>
 
         <!-- Checkbox -->
         <CheckBox
@@ -90,7 +61,7 @@
             android:fontFamily="@font/nunitosans_bold"
             android:textSize="14sp"
             android:layout_marginTop="40dp"
-            android:buttonTint="@color/greyblue"/>
+            android:buttonTint="@color/greyblue" />
 
         <Button
             android:id="@+id/nextBtn"

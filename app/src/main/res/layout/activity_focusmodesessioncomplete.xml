@@ -2,7 +2,8 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/greybluegradient_180">
+    android:background="@drawable/greybluegradient_180"
+    android:id="@+id/root_layout">
 <View
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -72,8 +73,8 @@
         android:layout_centerHorizontal="true"/>
 
     <ImageView
-        android:layout_height="wrap_content"
-        android:layout_width="wrap_content"
+        android:layout_height="70dp"
+        android:layout_width="70dp"
         android:id="@+id/dino"
         android:src="@drawable/yellowdino"
         android:layout_centerHorizontal="true"
