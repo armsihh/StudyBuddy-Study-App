@@ -32,7 +32,8 @@
             android:text="Calculus"
             android:fontFamily="@font/nunitosans_bold"
             android:textColor="@color/neonyellow"
-            android:textSize="26sp" />
+            android:textSize="26sp"
+            android:id="@+id/topTitle"/>
 
         <ImageButton
             android:id="@+id/deletebtn"
@@ -65,8 +66,8 @@
 
         <!-- yellow circular background -->
         <ImageButton
-            android:layout_width="100dp"
-            android:layout_height="100dp"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
             android:src="@drawable/color_circle"
             app:tint="@color/neonyellow"
             android:background="@android:color/transparent"
@@ -74,17 +75,17 @@
 
         <!-- white hollow ring on top -->
         <ImageView
-            android:layout_width="100dp"
-            android:layout_height="100dp"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
             android:scaleType="fitCenter"
             android:src="@drawable/hollowcircle"
             android:layout_centerInParent="true"
             app:tint="@color/coral"
-            android:padding="10dp"/>
+            android:padding="5dp"/>
 
         <ImageView
-            android:layout_width="50dp"
-            android:layout_height="50dp"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
             android:scaleType="center"
             android:src="@drawable/addicon"
             android:layout_centerInParent="true"

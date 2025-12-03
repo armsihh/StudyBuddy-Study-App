@@ -9,8 +9,8 @@ import androidx.core.view.WindowInsetsCompat
 class addresource : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_addresource)
+
 
     }
 }

@@ -18,7 +18,7 @@
         >
 
         <ImageView
-            android:id="@+id/backIcon"
+            android:id="@+id/backbtn"
             android:layout_width="35dp"
             android:layout_height="35dp"
             android:src="@drawable/chevron_left"
@@ -47,16 +47,22 @@
         android:layout_below="@id/topBar"
         android:layout_marginTop="10dp"
         android:padding="8dp"
+        android:paddingBottom="120dp"
         android:clipToPadding="false" />
+
 
     <!-- Floating add button -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/addSubjectBtn"
+        android:id="@+id/addsubjectbtn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
-        android:layout_margin="16dp"
-        android:backgroundTint="#FF7F7F" />
+        android:layout_alignParentEnd="true"
+        android:layout_margin="25dp"
+        app:backgroundTint="@color/coral"
+        app:tint="@color/neonyellow"
+        app:fabSize="normal"
+        android:src="@drawable/addicon"/>
+
 
 </RelativeLayout>

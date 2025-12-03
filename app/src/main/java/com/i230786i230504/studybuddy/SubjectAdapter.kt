@@ -1,0 +1,75 @@
+package com.i230786i230504.studybuddy
+
+import android.content.Intent
+import android.graphics.BitmapFactory
+import android.graphics.Color
+import android.util.Base64
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+
+class SubjectAdapter(
+    private val subjects: List<subject>
+) : RecyclerView.Adapter<SubjectAdapter.SubjectViewHolder>() {
+
+    class SubjectViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val image: ImageView = view.findViewById(R.id.subjectImage)
+        val title: TextView = view.findViewById(R.id.subjectName)
+        val count: TextView = view.findViewById(R.id.materialCount)
+        val date: TextView = view.findViewById(R.id.dateAdded)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SubjectViewHolder {
+        val v = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_subject, parent, false)
+        return SubjectViewHolder(v)
+    }
+
+    override fun onBindViewHolder(holder: SubjectViewHolder, position: Int) {
+        val subject = subjects[position]
+
+        holder.title.text = subject.title
+        holder.count.text = "${subject.material_count} items"
+
+        // convert date
+        val date = java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.getDefault())
+            .format(java.util.Date(subject.date_added))
+
+        holder.date.text = date
+
+        // cover: image or color
+        if (subject.cover_type == "image") {
+            try {
+                val bytes = Base64.decode(subject.cover_value, Base64.DEFAULT)
+                val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                holder.image.setImageBitmap(bmp)
+            } catch (e: Exception) {
+                holder.image.setBackgroundColor(Color.LTGRAY)
+            }
+        } else { // color
+            try {
+                holder.image.setBackgroundColor(Color.parseColor(subject.cover_value))
+                holder.image.setImageDrawable(null)
+            } catch (_: Exception) {
+                holder.image.setBackgroundColor(Color.GRAY)
+            }
+        }
+
+        holder.itemView.setOnClickListener {
+            val ctx = holder.itemView.context
+            val intent = Intent(ctx, subjectresources::class.java)
+
+            intent.putExtra("subject_id", subject.id)
+            intent.putExtra("subject_name", subject.title)
+            intent.putExtra("material_count", subject.material_count)
+
+            ctx.startActivity(intent)
+        }
+
+    }
+
+    override fun getItemCount(): Int = subjects.size
+}
