@@ -22,7 +22,6 @@ class focusmode : AppCompatActivity() {
         var sessionhistorybtn = findViewById<Button>(R.id.sessionhistorybtn)
         sessionhistorybtn.setOnClickListener {
             startActivity(Intent(this, focusmodesessionhistory::class.java))
-            finish()
         }
 
         var newsessionbtn = findViewById<Button>(R.id.newsessionbtn)
