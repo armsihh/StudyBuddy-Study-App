@@ -6,7 +6,5 @@ data class TaskModel(
     val description: String,
     val due_date: String,
     val due_time: String,
-    val is_completed: Int
+    var is_completed: Int   // 0 or 1
 )
-
-

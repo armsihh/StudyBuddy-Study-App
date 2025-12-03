@@ -8,8 +8,11 @@ import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.android.volley.Request
 import com.android.volley.toolbox.JsonArrayRequest
+import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
+
 
 class taskspage : AppCompatActivity() {
 
@@ -25,14 +28,16 @@ class taskspage : AppCompatActivity() {
         recyclerView.layoutManager = LinearLayoutManager(this)
 
         // Initialize adapter
-        adapter = TasksAdapter(taskList) { selectedTask ->
-            // -------------------------
-            // TODO: OPEN EDIT SCREEN
-            // -------------------------
-            // Example:
-            // val intent = Intent(this, EditTask::class.java)
-            // intent.putExtra("taskId", selectedTask.id)
-            // startActivity(intent)
+        adapter = TasksAdapter(this, taskList) { selectedTask ->
+
+            val intent = Intent(this, EditTask::class.java)
+            intent.putExtra("id", selectedTask.id)
+            intent.putExtra("title", selectedTask.title)
+            intent.putExtra("description", selectedTask.description)
+            intent.putExtra("due_date", selectedTask.due_date)
+            intent.putExtra("due_time", selectedTask.due_time)
+
+            startActivity(intent)
         }
 
         recyclerView.adapter = adapter
@@ -83,6 +88,13 @@ class taskspage : AppCompatActivity() {
     }
 
     private fun fetchTasks() {
+
+        val cleanupUrl = BaseURL.BASE_URL + "auto_cleanup.php"
+        Volley.newRequestQueue(this).add(
+            StringRequest(
+            Request.Method.GET, cleanupUrl, {}, {}
+        ))
+
         val url = BaseURL.BASE_URL + "fetch_tasks.php"
 
         val request = JsonArrayRequest(

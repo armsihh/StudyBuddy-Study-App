@@ -12,47 +12,38 @@ import com.android.volley.toolbox.Volley
 class home : AppCompatActivity() {
 
     private lateinit var recyclerView: RecyclerView
-    private lateinit var adapter: TasksAdapter
+    private lateinit var adapter: HomeTasksAdapter
     private val incompleteTasks = ArrayList<TaskModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
 
-        val tasksBtn = findViewById<ImageView>(R.id.tasksBtn)
-        tasksBtn.setOnClickListener {
-            val intent = Intent(this, taskspage::class.java)
-            startActivity(intent)
+        // Bottom Nav Buttons
+        findViewById<ImageView>(R.id.tasksBtn).setOnClickListener {
+            startActivity(Intent(this, taskspage::class.java))
         }
 
-        val studysessionScreen = findViewById<ImageView>(R.id.studysessionBtn)
-        studysessionScreen.setOnClickListener {
-            val intent = Intent(this, studysessions::class.java)
-            startActivity(intent)
+        findViewById<ImageView>(R.id.studysessionBtn).setOnClickListener {
+            startActivity(Intent(this, studysessions::class.java))
         }
 
-        val calendarScreen = findViewById<ImageView>(R.id.calendarBtn)
-
-        calendarScreen.setOnClickListener {
-            val intent = Intent(this, calender::class.java)
-            startActivity(intent)
+        findViewById<ImageView>(R.id.calendarBtn).setOnClickListener {
+            startActivity(Intent(this, calender::class.java))
         }
 
-        val notifsScreen = findViewById<ImageView>(R.id.notifsBtn)
-        notifsScreen.setOnClickListener {
-            val intent = Intent(this, notifspage::class.java)
-            startActivity(intent)
+        findViewById<ImageView>(R.id.notifsBtn).setOnClickListener {
+            startActivity(Intent(this, notifspage::class.java))
         }
 
-        val homeScreen = findViewById<ImageView>(R.id.homeBtn)
-        homeScreen.setOnClickListener {
-            //already on home
+        findViewById<ImageView>(R.id.homeBtn).setOnClickListener {
+            // Already on home
         }
 
+        // Recycler Setup
         recyclerView = findViewById(R.id.tasksRecyclerView)
         recyclerView.layoutManager = LinearLayoutManager(this)
-
-        adapter = TasksAdapter(incompleteTasks)
+        adapter = HomeTasksAdapter(this, incompleteTasks)
         recyclerView.adapter = adapter
 
         loadIncompleteTasks()
@@ -70,7 +61,6 @@ class home : AppCompatActivity() {
             url,
             { response ->
                 incompleteTasks.clear()
-
                 for (i in 0 until response.length()) {
                     val obj = response.getJSONObject(i)
 

@@ -1,29 +1,33 @@
 package com.i230786i230504.studybuddy
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.net.Uri
 import android.os.Bundle
+import android.util.Base64
 import android.util.Log
-import android.widget.Button
-import android.widget.EditText
-import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
+import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import org.json.JSONObject
+import java.io.ByteArrayOutputStream
 
 class signup : AppCompatActivity() {
 
     private lateinit var sessionManager: SessionManager
+    private val PICK_IMAGE = 1
+    private var encodedImage: String? = null
+    private lateinit var profilePic: ImageView
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_signup)
 
         sessionManager = SessionManager(this)
 
+        profilePic = findViewById(R.id.profilePic)
         val firstName = findViewById<EditText>(R.id.firstNameInput)
         val lastName = findViewById<EditText>(R.id.lastNameInput)
         val email = findViewById<EditText>(R.id.emailInput)
@@ -32,8 +36,14 @@ class signup : AppCompatActivity() {
         val password = findViewById<EditText>(R.id.passwordInput)
         val signUpBtn = findViewById<Button>(R.id.signUpButton)
 
-        signUpBtn.setOnClickListener {
+        // Pick image from gallery
+        profilePic.setOnClickListener {
+            val galleryIntent = Intent(Intent.ACTION_PICK)
+            galleryIntent.type = "image/*"
+            startActivityForResult(galleryIntent, PICK_IMAGE)
+        }
 
+        signUpBtn.setOnClickListener {
             val f = firstName.text.toString().trim()
             val l = lastName.text.toString().trim()
             val e = email.text.toString().trim()
@@ -46,58 +56,62 @@ class signup : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            if (!android.util.Patterns.EMAIL_ADDRESS.matcher(e).matches()) {
-                Toast.makeText(this, "Enter a valid email!", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            if (p.length < 10) {
-                Toast.makeText(this, "Phone number too short!", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            if (pass.length < 6) {
-                Toast.makeText(this, "Password must be at least 6 characters!", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            val url = BaseURL.BASE_URL + "signup.php"
-
-            val request = object : StringRequest(
-                Request.Method.POST, url,
-                { response ->
-                    val json = JSONObject(response)
-                    val status = json.getString("status")
-
-                    if (status == "success") {
-                        val userId = json.getString("user_id")
-                        sessionManager.saveUser(e, userId)
-
-                        Toast.makeText(this, "Registered Successfully!", Toast.LENGTH_LONG).show()
-                        startActivity(Intent(this, home::class.java))
-                        finish()
-                    } else {
-                        Toast.makeText(this, json.getString("message"), Toast.LENGTH_LONG).show()
-                    }
-                },
-                { error ->
-                    Toast.makeText(this, "Network Error: ${error.message}", Toast.LENGTH_LONG).show()
-                    Log.e("Volley Error", error.toString())
-                }
-            ) {
-                override fun getParams(): MutableMap<String, String> {
-                    return hashMapOf(
-                        "first_name" to f,
-                        "last_name" to l,
-                        "email" to e,
-                        "dob" to d,
-                        "phone" to p,
-                        "password" to pass
-                    )
-                }
-            }
-
-            Volley.newRequestQueue(this).add(request)
+            registerUser(f, l, e, d, p, pass)
         }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        if (requestCode == PICK_IMAGE && resultCode == RESULT_OK) {
+            val imageUri: Uri? = data?.data
+            profilePic.setImageURI(imageUri)
+
+            val inputStream = contentResolver.openInputStream(imageUri!!)
+            val imageBytes = inputStream!!.readBytes()
+
+            encodedImage = Base64.encodeToString(imageBytes, Base64.DEFAULT)
+        }
+    }
+
+    private fun registerUser(
+        f: String, l: String, e: String, d: String, p: String, pass: String
+    ) {
+        val url = BaseURL.BASE_URL + "signup.php"
+
+        val request = object : StringRequest(
+            Request.Method.POST, url,
+            { response ->
+                val json = JSONObject(response)
+                if (json.getString("status") == "success") {
+                    val userId = json.optString("user_id", "")
+                    sessionManager.saveUser(e, userId)
+
+                    Toast.makeText(this, " Registered Successfully!", Toast.LENGTH_LONG).show()
+                    startActivity(Intent(this, home::class.java))
+                    finish()
+                } else {
+                    Toast.makeText(this, json.getString("message"), Toast.LENGTH_LONG).show()
+                }
+            },
+            { error ->
+                Toast.makeText(this, "Error: ${error.message}", Toast.LENGTH_SHORT).show()
+                Log.e("VolleyError", error.toString())
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                val params = HashMap<String, String>()
+                params["first_name"] = f
+                params["last_name"] = l
+                params["email"] = e
+                params["dob"] = d
+                params["phone"] = p
+                params["password"] = pass
+                params["profile_pic"] = encodedImage ?: ""
+                return params
+            }
+        }
+
+        Volley.newRequestQueue(this).add(request)
     }
 }
