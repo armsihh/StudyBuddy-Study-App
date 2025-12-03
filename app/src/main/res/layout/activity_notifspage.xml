@@ -12,7 +12,7 @@
         android:id="@+id/dinoIcon"
         android:layout_width="80dp"
         android:layout_height="80dp"
-        android:src="@drawable/dino3"
+        android:src="@drawable/dinobell"
         android:layout_alignParentRight="true"
         android:layout_marginEnd="15dp" />
 
@@ -102,14 +102,65 @@
     </LinearLayout>
 
     <!-- Bottom Navbar -->
-    <ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@drawable/notifnavbar"
-        android:layout_centerHorizontal="true"
-        android:layout_centerVertical="true"
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:orientation="horizontal"
+        android:gravity="center"
         android:layout_alignParentBottom="true"
-        android:layout_margin="10dp"
-        />
+        android:background="@color/lightcoral"
+        android:padding="10dp">
+
+        <!-- Home -->
+        <ImageView
+            android:id="@+id/homeBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/vector__1_"
+            android:gravity="center"
+            app:tint = "@color/coral"/>
+
+        <!-- Todo -->
+        <ImageView
+            android:id="@+id/notifsBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/vector__2_"
+            android:gravity="center"
+            app:tint = "@color/neonyellow"/>
+
+        <!-- Center Study Session Button -->
+        <ImageView
+            android:id="@+id/studysessionBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/group_11"
+            android:gravity="center"/>
+
+        <!-- Icon 3 -->
+        <ImageView
+            android:id="@+id/calendarBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/vector__3_"
+            android:gravity="center"
+            />
+
+        <!-- Task -->
+        <ImageView
+            android:id="@+id/tasksBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/vector"
+            android:gravity="center" />
+
+    </LinearLayout>
+
 
 </RelativeLayout>

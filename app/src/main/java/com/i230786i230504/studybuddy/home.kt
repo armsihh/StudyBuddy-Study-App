@@ -19,10 +19,34 @@ class home : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
 
-        val tasksBtn = findViewById<ImageView>(R.id.task)
+        val tasksBtn = findViewById<ImageView>(R.id.tasksBtn)
         tasksBtn.setOnClickListener {
             val intent = Intent(this, taskspage::class.java)
             startActivity(intent)
+        }
+
+        val studysessionScreen = findViewById<ImageView>(R.id.studysessionBtn)
+        studysessionScreen.setOnClickListener {
+            val intent = Intent(this, studysessions::class.java)
+            startActivity(intent)
+        }
+
+        val calendarScreen = findViewById<ImageView>(R.id.calendarBtn)
+
+        calendarScreen.setOnClickListener {
+            val intent = Intent(this, calender::class.java)
+            startActivity(intent)
+        }
+
+        val notifsScreen = findViewById<ImageView>(R.id.notifsBtn)
+        notifsScreen.setOnClickListener {
+            val intent = Intent(this, notifspage::class.java)
+            startActivity(intent)
+        }
+
+        val homeScreen = findViewById<ImageView>(R.id.homeBtn)
+        homeScreen.setOnClickListener {
+            //already on home
         }
 
         recyclerView = findViewById(R.id.tasksRecyclerView)

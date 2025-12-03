@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@color/coral"
+    android:background="@color/lightcoral"
     tools:context=".studysessions"
     android:orientation="vertical">
 
@@ -14,7 +14,7 @@
         android:id="@+id/topBar"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        android:background="@color/coral"
+        android:background="@color/lightcoral"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="16dp"
@@ -26,10 +26,11 @@
     <ImageView
         android:layout_width="85dp"
         android:layout_height="85dp"
-        android:src="@drawable/dinotask_1"
+        android:src="@drawable/dinostudy"
         app:tint="@color/white"
         android:scaleType="fitCenter"
-        android:layout_alignParentRight="true"/>
+        android:layout_alignParentLeft="true"
+        android:layout_marginStart="10dp"/>
     <!-- Scroll view to hold the two cards -->
     <ScrollView
         android:layout_width="match_parent"
@@ -106,15 +107,65 @@
     </ScrollView>
 
 
+    <!-- BOTTOM NAVIGATION BAR -->
     <LinearLayout
         android:id="@+id/bottomBar"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:gravity="center_vertical"
+        android:layout_height="70dp"
         android:orientation="horizontal"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:layout_alignParentBottom="true">
+        android:gravity="center"
+        android:layout_alignParentBottom="true"
+        android:background="@color/lightcoral"
+        android:padding="10dp">
+
+        <!-- Home -->
+        <ImageView
+            android:id="@+id/homeBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/vector__1_"
+            android:gravity="center"
+            app:tint = "@color/coral"/>
+
+        <!-- Todo -->
+        <ImageView
+            android:id="@+id/notifsBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/vector__2_"
+            android:gravity="center" />
+
+        <!-- Center Study Session Button -->
+        <ImageView
+            android:id="@+id/studysessionBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/group_11"
+            android:gravity="center"
+            app:tint = "@color/neonyellow"/>
+
+        <!-- Icon 3 -->
+        <ImageView
+            android:id="@+id/calendarBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/vector__3_"
+            android:gravity="center"
+            />
+
+        <!-- Task -->
+        <ImageView
+            android:id="@+id/tasksBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/vector"
+            android:gravity="center" />
 
     </LinearLayout>
+
 </RelativeLayout>

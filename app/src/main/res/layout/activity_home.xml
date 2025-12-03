@@ -19,76 +19,77 @@
             android:background="@color/lightcoral">
 
 
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/vector"
-                android:layout_centerHorizontal="true"
-                android:layout_centerVertical="true"
+            <!-- BOTTOM NAVIGATION BAR -->
+            <LinearLayout
+                android:id="@+id/bottomBar"
+                android:layout_width="match_parent"
+                android:layout_height="70dp"
+                android:orientation="horizontal"
+                android:gravity="center"
                 android:layout_alignParentBottom="true"
-                android:layout_alignParentRight="true"
-                android:layout_margin="10dp"
-                android:id="@+id/task"
-                />
+                android:background="@color/lightcoral"
+                android:padding="10dp">
 
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/vector__1_"
-                android:layout_centerHorizontal="true"
-                android:layout_centerVertical="true"
-                android:layout_alignParentBottom="true"
-                android:layout_alignParentLeft="true"
-                android:layout_margin="10dp"
-                android:id="@+id/homeicon"
-                />
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/vector__2_"
-                android:layout_centerHorizontal="true"
-                android:layout_centerVertical="true"
-                android:layout_alignParentBottom="true"
-                android:layout_toRightOf="@+id/homeicon"
-                android:layout_toLeftOf="@+id/midicon"
-                android:layout_margin="10dp"
-                />
+                <!-- Home -->
+                <ImageView
+                    android:id="@+id/homeBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:src="@drawable/vector__1_"
+                    android:gravity="center"
+                    app:tint = "@color/neonyellow"/>
 
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/group_11"
-                android:layout_centerHorizontal="true"
-                android:layout_centerVertical="true"
-                android:layout_alignParentBottom="true"
-                android:layout_centerInParent="true"
-                android:layout_margin="10dp"
-                android:id="@+id/midicon"
-                />
+                <!-- Todo -->
+                <ImageView
+                    android:id="@+id/notifsBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:src="@drawable/vector__2_"
+                    android:gravity="center" />
 
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/vector__3_"
-                android:layout_centerHorizontal="true"
-                android:layout_centerVertical="true"
-                android:layout_alignParentBottom="true"
-                android:layout_centerInParent="true"
-                android:layout_margin="10dp"
-                android:layout_toRightOf="@+id/midicon"
-                android:layout_toLeftOf="@+id/task"
-                android:id="@+id/icon3"
-                />
+                <!-- Center Study Session Button -->
+                <ImageView
+                    android:id="@+id/studysessionBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:src="@drawable/group_11"
+                    android:gravity="center"/>
 
+                <!-- Icon 3 -->
+                <ImageView
+                    android:id="@+id/calendarBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:src="@drawable/vector__3_"
+                    android:gravity="center"
+                    />
+
+                <!-- Task -->
+                <ImageView
+                    android:id="@+id/tasksBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:src="@drawable/vector"
+                    android:gravity="center" />
+
+            </LinearLayout>
 
 
             <ImageView
                 android:id="@+id/dinoIcon"
-                android:layout_width="80dp"
-                android:layout_height="80dp"
-                android:src="@drawable/dinotask_1"
+                android:layout_width="90dp"
+                android:layout_height="90dp"
+                android:src="@drawable/dinopeeking"
                 android:layout_marginStart="15dp"
-                android:scaleX="-1"/>
+                android:scaleX="-1"
+                android:layout_alignParentRight="true"
+                android:layout_marginEnd="10dp"/>
+
             <!--   android:layout_alignEnd="@id/topContainer" />-->
 
 

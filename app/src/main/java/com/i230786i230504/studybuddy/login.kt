@@ -58,7 +58,7 @@ class login : AppCompatActivity() {
                         Log.d("Login", "User ID saved: $userId")
 
                         Toast.makeText(this, "Login successful!", Toast.LENGTH_LONG).show()
-                        startActivity(Intent(this, studysessions::class.java))
+                        startActivity(Intent(this, home::class.java))
                         finish()
                     } else {
                         Toast.makeText(this, json.getString("message"), Toast.LENGTH_LONG).show()
