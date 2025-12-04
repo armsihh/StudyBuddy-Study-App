@@ -1,13 +1,18 @@
 package com.i230786i230504.studybuddy
 
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
 
 class TasksAdapter(
+    private val context: Context,
     private val taskList: ArrayList<TaskModel>,
     private val onEditClicked: (TaskModel) -> Unit = {}
 ) : RecyclerView.Adapter<TasksAdapter.TaskHolder>() {
@@ -29,16 +34,62 @@ class TasksAdapter(
 
         holder.tvTitle.text = task.title
 
-        // Edit button click listener
-        holder.editBtn.setOnClickListener {
-            onEditClicked(task)
+        // --- circle icon based on completion ---
+        if (task.is_completed == 1) {
+            holder.circle.setImageResource(R.drawable.ellipse_filled)
+        } else {
+            holder.circle.setImageResource(R.drawable.ellipse_3)
         }
 
-        // Circle icon click listener (if you want check/uncheck later)
+        // --- EDIT BUTTON BEHAVIOUR ---
+        if (task.is_completed == 1) {
+            // completed: visually disabled + no edit
+            holder.editBtn.alpha = 0.4f
+            holder.editBtn.isEnabled = false
+            holder.editBtn.setOnClickListener {
+                Toast.makeText(context, "Completed tasks cannot be edited", Toast.LENGTH_SHORT).show()
+            }
+        } else {
+            // uncompleted: normal edit
+            holder.editBtn.alpha = 1f
+            holder.editBtn.isEnabled = true
+            holder.editBtn.setOnClickListener {
+                onEditClicked(task)
+            }
+        }
+
+        // --- toggle completion when circle clicked ---
         holder.circle.setOnClickListener {
-            // optional: toggle completion
+            toggleTaskCompleted(task, position)
         }
     }
 
     override fun getItemCount(): Int = taskList.size
+
+    private fun toggleTaskCompleted(task: TaskModel, position: Int) {
+        val newStatus = if (task.is_completed == 1) 0 else 1
+        val url = BaseURL.BASE_URL + "mark_complete.php"
+
+        val request = object : StringRequest(
+            Method.POST, url,
+            {
+                task.is_completed = newStatus
+                notifyItemChanged(position)
+                val msg = if (newStatus == 1) "Task marked as completed" else "Task marked as not completed"
+                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+            },
+            {
+                Toast.makeText(context, "Failed to update task", Toast.LENGTH_SHORT).show()
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                val data = HashMap<String, String>()
+                data["id"] = task.id.toString()
+                data["is_completed"] = newStatus.toString()
+                return data
+            }
+        }
+
+        Volley.newRequestQueue(context).add(request)
+    }
 }

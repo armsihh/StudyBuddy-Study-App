@@ -67,7 +67,7 @@
                 android:paddingVertical="17dp"
                 android:layout_marginTop="6dp"
                 android:text="SMD Figma Submission"
-                android:inputType="phone" />
+                android:inputType="text" />
 
             <!-- Description -->
             <TextView
@@ -93,7 +93,7 @@
                 android:paddingVertical="17dp"
                 android:layout_marginTop="6dp"
                 android:text="LALALALAL"
-                android:inputType="phone" />
+                android:inputType="text" />
 
 
             <!-- Due Date -->
@@ -120,7 +120,7 @@
                 android:paddingVertical="17dp"
                 android:layout_marginTop="6dp"
                 android:text="10/12/2025"
-                android:inputType="phone" />
+                android:inputType="date" />
 
             <!-- Due Time -->
             <TextView
@@ -146,7 +146,7 @@
                 android:paddingVertical="17dp"
                 android:layout_marginTop="6dp"
                 android:text="23:59"
-                android:inputType="phone" />
+                android:inputType="time" />
 
         </LinearLayout>
     </ScrollView>
