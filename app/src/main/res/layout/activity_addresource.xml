@@ -4,7 +4,8 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="#FFF3E0"
-    android:padding="20dp">
+    android:padding="20dp"
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -24,7 +25,8 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:src="@drawable/chevron_left"
-                app:tint="@color/coral" />
+                app:tint="@color/coral"
+                android:id="@+id/backbtn"/>
 
             <TextView
                 android:layout_width="match_parent"
@@ -66,7 +68,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:orientation="horizontal"
-            android:layout_marginVertical="100dp"/>
+            android:layout_marginVertical="25dp"/>
 
         <!-- Page Count -->
         <TextView
@@ -88,7 +90,8 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center"
-            android:layout_marginTop="16dp">
+            android:layout_marginTop="16dp"
+            android:id="@+id/addimage">
 
             <ImageView
                 android:layout_width="40dp"

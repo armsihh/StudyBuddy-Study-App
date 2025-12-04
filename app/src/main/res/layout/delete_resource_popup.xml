@@ -1,60 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="320dp"
-    android:layout_height="wrap_content"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@drawable/delete_popup_bg"
->
-    <!-- confirmation text -->
-    <TextView
-        android:id="@+id/deleteMessage"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Are you sure you want to delete this resource? This action is permanent."
-        android:textAlignment="center"
-        android:textColor="@color/coral"
-        android:fontFamily="@font/nunitosans_bold"
-        android:textSize="16sp"
-        android:lineSpacingExtra="4dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginBottom="20dp"
-        android:paddingHorizontal="30dp"/>
+    android:background="#BF7B3E3E"
+    android:gravity="center">
 
-
-    <!-- button container -->
     <LinearLayout
-        android:layout_width="match_parent"
+        android:layout_width="320dp"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:weightSum="2">
+        android:orientation="vertical"
+        android:background="@drawable/delete_popup_bg"
 
+    >
+        <!-- confirmation text -->
         <TextView
-            android:id="@+id/yesBtn"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Yes"
+            android:id="@+id/deleteMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Are you sure you want to delete this resource? This action is permanent."
+            android:textAlignment="center"
             android:textColor="@color/coral"
             android:fontFamily="@font/nunitosans_bold"
             android:textSize="16sp"
-            android:background="@drawable/delete_popup_button_bg_left" />
-        <View
-            android:layout_width="2dp"
-            android:layout_height="match_parent"
-            android:background="@color/dullyellow" />
+            android:lineSpacingExtra="4dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp"
+            android:paddingHorizontal="30dp"/>
 
-        <TextView
-            android:id="@+id/noBtn"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="No"
-            android:textColor="@color/coral"
-            android:fontFamily="@font/nunitosans_bold"
-            android:textSize="16sp"
-            android:background="@drawable/delete_popup_button_bg_right" />
+
+        <!-- button container -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <TextView
+                android:id="@+id/yesBtn"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Yes"
+                android:textColor="@color/coral"
+                android:fontFamily="@font/nunitosans_bold"
+                android:textSize="16sp"
+                android:background="@drawable/delete_popup_button_bg_left" />
+            <View
+                android:layout_width="2dp"
+                android:layout_height="match_parent"
+                android:background="@color/dullyellow" />
+
+            <TextView
+                android:id="@+id/noBtn"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="No"
+                android:textColor="@color/coral"
+                android:fontFamily="@font/nunitosans_bold"
+                android:textSize="16sp"
+                android:background="@drawable/delete_popup_button_bg_right" />
+        </LinearLayout>
+
     </LinearLayout>
-
 </LinearLayout>

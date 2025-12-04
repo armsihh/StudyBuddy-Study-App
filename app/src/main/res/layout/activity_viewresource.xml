@@ -32,7 +32,8 @@
             android:text="Calculus"
             android:fontFamily="@font/nunitosans_bold"
             android:textColor="@color/neonyellow"
-            android:textSize="26sp" />
+            android:textSize="26sp"
+            android:id="@+id/resourceTitle"/>
 
         <ImageButton
             android:id="@+id/deletebtn"
