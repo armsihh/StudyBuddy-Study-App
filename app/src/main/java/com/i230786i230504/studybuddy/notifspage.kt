@@ -3,11 +3,13 @@ package com.i230786i230504.studybuddy
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.android.volley.toolbox.JsonArrayRequest
 import com.android.volley.toolbox.Volley
+import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -95,10 +97,12 @@ class notifspage : AppCompatActivity() {
                 dueSoonList.clear()
                 missedList.clear()
 
-                val sdf = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+                val sdfToday = SimpleDateFormat("yyyy/MM/dd", Locale.getDefault())
+                val currentDate = Date()  // Get today's date
+                val today = Calendar.getInstance()
+                today.time = currentDate
+                val todayStr = sdfToday.format(today.time)
 
-// Today's date as integer: 20251210
-                val todayInt = sdf.format(Date()).split("/").reversed().joinToString("").toInt()
 
                 for (i in 0 until response.length()) {
                     val obj = response.getJSONObject(i)
@@ -112,30 +116,50 @@ class notifspage : AppCompatActivity() {
                         obj.getInt("is_completed")
                     )
 
-                    val dateParts = task.due_date.split("/")
-                    val dueInt = if (dateParts.size == 3) {
-                        // reorder: YYYYMMDD for numeric comparison
-                        (dateParts[2] + dateParts[1] + dateParts[0]).toInt()
-                    } else {
-                        todayInt  // fallback → put it into "due soon"
-                    }
+                    val taskDueDateStr = task.due_date
 
-                    when {
-                        task.is_completed == 1 -> doneList.add(task)
-                        dueInt < todayInt -> missedList.add(task)
-                        else -> dueSoonList.add(task)
+                    try {
+                        // Parse the task due date from the server (assuming the format is yyyy-MM-dd)
+                        val sdfDueDate = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+                        val taskDueDate = sdfDueDate.parse(taskDueDateStr)
+                        val taskDueDateFormatted = SimpleDateFormat("yyyy/MM/dd", Locale.getDefault()).format(taskDueDate)
+
+                        // Compare the dates using Date objects
+                        val taskDate = sdfToday.parse(taskDueDateFormatted)
+
+                        // Check if task is completed or missed
+                        if (task.is_completed == 1) {
+                            doneList.add(task)
+                        } else if (taskDate.before(currentDate)) {
+                            // If the task's due date is before today's date
+                            missedList.add(task)
+                        } else {
+                            // Task is due soon or later
+                            dueSoonList.add(task)
+                        }
+
+                    } catch (e: ParseException) {
+                        // Handle parsing errors (e.g., incorrect date format)
+                        Toast.makeText(this, "Error parsing due date for task: ${task.title}", Toast.LENGTH_SHORT).show()
+                        continue  // Skip this task if the date format is incorrect
                     }
                 }
 
+                // Notify the adapters to update the UI
                 adapterDone.notifyDataSetChanged()
                 adapterDueSoon.notifyDataSetChanged()
                 adapterMissed.notifyDataSetChanged()
+
             },
             { error ->
+                // Handle error during the API request
                 error.printStackTrace()
             }
         )
 
+        // Add the request to the Volley queue
         Volley.newRequestQueue(this).add(request)
     }
+
+
 }
