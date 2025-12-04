@@ -87,7 +87,7 @@ class signup : AppCompatActivity() {
                     val userId = json.optString("user_id", "")
                     sessionManager.saveUser(e, userId)
 
-                    Toast.makeText(this, " Registered Successfully!", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "Registered Successfully!", Toast.LENGTH_LONG).show()
                     startActivity(Intent(this, home::class.java))
                     finish()
                 } else {
