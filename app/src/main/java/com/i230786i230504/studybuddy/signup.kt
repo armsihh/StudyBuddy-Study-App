@@ -11,6 +11,7 @@ import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import org.json.JSONObject
+import java.io.InputStream
 
 class signup : AppCompatActivity() {
 
@@ -50,7 +51,7 @@ class signup : AppCompatActivity() {
             val pass = password.text.toString().trim()
 
             if (f.isEmpty() || l.isEmpty() || e.isEmpty()
-                || d.isEmpty() || p.isEmpty() || pass.isEmpty()
+                || d.isEmpty() || p.isEmpty() || pass.isEmpty() || encodedImage == null
             ) {
                 Toast.makeText(this, "Please fill all fields!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
@@ -68,10 +69,11 @@ class signup : AppCompatActivity() {
             if (imageUri != null) {
                 try {
                     profilePic.setImageURI(imageUri)
-                    val inputStream = contentResolver.openInputStream(imageUri)
+                    val inputStream: InputStream? = contentResolver.openInputStream(imageUri)
                     val bytes = inputStream?.readBytes()
 
                     if (bytes != null) {
+                        // Encode image as Base64 for sending to server
                         encodedImage = Base64.encodeToString(bytes, Base64.NO_WRAP)
                     }
 
@@ -96,9 +98,10 @@ class signup : AppCompatActivity() {
                     if (json.getString("status") == "success") {
 
                         val userId = json.optString("user_id", "")
+                        val profilePicPath = json.optString("profile_pic", "")
 
-                        // Save session (no pic here)
-                        sessionManager.saveUser(email, userId)
+                        // Save session with profile pic path
+                        sessionManager.saveUser(email, userId, profilePicPath)
 
                         Toast.makeText(this, "Registered Successfully!", Toast.LENGTH_LONG).show()
                         startActivity(Intent(this, home::class.java))
@@ -125,7 +128,7 @@ class signup : AppCompatActivity() {
                 params["dob"] = dob
                 params["phone"] = phone
                 params["password"] = password
-                params["profile_pic"] = encodedImage ?: ""  // send empty if none selected
+                params["profile_pic"] = encodedImage ?: ""  // send Base64 if selected, else empty
                 return params
             }
         }

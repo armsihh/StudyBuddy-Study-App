@@ -2,7 +2,6 @@ package com.i230786i230504.studybuddy
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -54,15 +53,15 @@ class login : AppCompatActivity() {
                     val json = JSONObject(response)
                     if (json.getString("status") == "success") {
                         val userId = json.getString("user_id")
-                        val profilePic = json.getString("profile_pic")  // <-- Get Base64 pfp
-                        Log.d("PROFILE_PIC", profilePic)
+                        val profilePicPath = json.optString("profile_pic", "") // <-- path in uploads/profilepics/
 
-                        sessionManager.saveUser(e, userId, profilePic)  // <-- Save to session
+                        // Save session with profile pic path
+                        sessionManager.saveUser(e, userId, profilePicPath)
+
                         Toast.makeText(this, "Login successful!", Toast.LENGTH_LONG).show()
                         startActivity(Intent(this, home::class.java))
                         finish()
-                    }
-                    else {
+                    } else {
                         Toast.makeText(this, json.getString("message"), Toast.LENGTH_LONG).show()
                     }
                 },

@@ -1,10 +1,7 @@
 package com.i230786i230504.studybuddy
 
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.os.Bundle
-import android.util.Base64
 import android.util.Log
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -15,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
+import com.squareup.picasso.Picasso
 import org.json.JSONObject
 
 class profile : AppCompatActivity() {
@@ -43,11 +41,9 @@ class profile : AppCompatActivity() {
         eduinfo = findViewById(R.id.profileInfo)
         greeting = findViewById(R.id.greetingText)
 
-        val backbtn = findViewById<ImageView>(R.id.backbtn)
-        backbtn.setOnClickListener { finish() }
+        findViewById<ImageView>(R.id.backbtn).setOnClickListener { finish() }
 
-        val logout = findViewById<RelativeLayout>(R.id.logoutBtn)
-        logout.setOnClickListener {
+        findViewById<RelativeLayout>(R.id.logoutBtn).setOnClickListener {
             sessionManager.logout()
             startActivity(Intent(this, login::class.java))
             finish()
@@ -61,8 +57,7 @@ class profile : AppCompatActivity() {
             startActivity(Intent(this, analytics::class.java))
         }
 
-        val accsettings= findViewById<RelativeLayout>(R.id.acctSettings)
-        accsettings.setOnClickListener {
+        findViewById<RelativeLayout>(R.id.acctSettings).setOnClickListener {
             startActivity(Intent(this, accountsettings::class.java))
         }
 
@@ -95,17 +90,26 @@ class profile : AppCompatActivity() {
                     val first = user.getString("first_name")
                     val last = user.getString("last_name")
                     val emailStr = user.getString("email")
-                    var profilePic = user.optString("profile_pic", "")
 
                     greeting.text = "Hey, $first."
                     name.text = "$first $last"
                     email.text = emailStr
 
-                    loadProfilePicture(profilePic)
+                    // Load profile pic from session first
+                    val sessionPfp = sessionManager.getProfilePic()
+                    if (!sessionPfp.isNullOrEmpty()) {
+                        loadProfilePictureFromPath(sessionPfp)
+                    } else {
+                        // fallback to API path if session empty
+                        val profilePicFromApi = user.optString("profile_pic", "")
+                        loadProfilePictureFromPath(profilePicFromApi)
+                    }
+
                     loadEducation(obj)
 
                 } catch (e: Exception) {
                     Log.e(TAG, "JSON Error: ${e.message}")
+                    Toast.makeText(this, "Failed to parse profile data", Toast.LENGTH_SHORT).show()
                 }
             },
             { error ->
@@ -121,44 +125,23 @@ class profile : AppCompatActivity() {
     }
 
     // ------------------------------------------------
-    //            PROFILE PICTURE DECODING
+    //            PROFILE PICTURE WITH PICASSO
     // ------------------------------------------------
-    private fun loadProfilePicture(base64Str: String) {
-        if (base64Str.isEmpty()) {
+    private fun loadProfilePictureFromPath(path: String) {
+        if (path.isEmpty()) {
             pfp.setImageResource(R.drawable.coraldino)
             return
         }
 
         try {
-            val cleaned = base64Str.substringAfter(",")
-            val bytes = Base64.decode(cleaned, Base64.DEFAULT)
-
-            val bitmap = safeDecodeBitmap(bytes)
-            if (bitmap != null) pfp.setImageBitmap(bitmap)
-            else pfp.setImageResource(R.drawable.coraldino)
-
+            Picasso.get()
+                .load(BaseURL.BASE_URL + path) // full URL to uploads/profilepics
+                .placeholder(R.drawable.coraldino)
+                .error(R.drawable.coraldino)
+                .into(pfp)
         } catch (e: Exception) {
-            Log.e(TAG, "Decode error: ${e.message}")
+            Log.e(TAG, "Picasso load error: ${e.message}")
             pfp.setImageResource(R.drawable.coraldino)
-        }
-    }
-
-    private fun safeDecodeBitmap(bytes: ByteArray): Bitmap? {
-        return try {
-            val opts = BitmapFactory.Options()
-            opts.inSampleSize = calculateSampleSize(bytes)
-            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
-        } catch (e: Exception) {
-            Log.e(TAG, "Bitmap error: ${e.message}")
-            null
-        }
-    }
-
-    private fun calculateSampleSize(bytes: ByteArray): Int {
-        return when {
-            bytes.size > 1_000_000 -> 4
-            bytes.size > 500_000 -> 2
-            else -> 1
         }
     }
 
@@ -178,16 +161,16 @@ class profile : AppCompatActivity() {
         val program = e.getString("program")
         val institute = e.getString("institute")
 
-        // If any field is empty → incomplete
-        if (level.isBlank() || program.isBlank() || institute.isBlank()) {
-            eduinfo.text = "Education info incomplete"
+        eduinfo.text = if (level.isBlank() || program.isBlank() || institute.isBlank()) {
+            "Education info incomplete"
         } else {
-            eduinfo.text = "$level in $program\n$institute"
+            "$level $program @ $institute"
         }
     }
 
     override fun onResume() {
         super.onResume()
         loadUserData()
+
     }
 }
