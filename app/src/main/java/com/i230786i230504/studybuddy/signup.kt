@@ -1,7 +1,7 @@
 package com.i230786i230504.studybuddy
 
 import android.content.Intent
-import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
 import android.util.Base64
@@ -65,49 +65,56 @@ class signup : AppCompatActivity() {
 
         if (requestCode == PICK_IMAGE && resultCode == RESULT_OK) {
             val imageUri: Uri? = data?.data
-            profilePic.setImageURI(imageUri)
+            if (imageUri != null) {
+                profilePic.setImageURI(imageUri)
 
-            val inputStream = contentResolver.openInputStream(imageUri!!)
-            val imageBytes = inputStream!!.readBytes()
-
-            encodedImage = Base64.encodeToString(imageBytes, Base64.DEFAULT)
+                val inputStream = contentResolver.openInputStream(imageUri)
+                val imageBytes = inputStream!!.readBytes()
+                encodedImage = Base64.encodeToString(imageBytes, Base64.NO_WRAP) // NO_WRAP is cleaner for API
+            }
         }
     }
 
     private fun registerUser(
-        f: String, l: String, e: String, d: String, p: String, pass: String
+        first: String, last: String, email: String,
+        dob: String, phone: String, password: String
     ) {
         val url = BaseURL.BASE_URL + "signup.php"
 
         val request = object : StringRequest(
             Request.Method.POST, url,
             { response ->
-                val json = JSONObject(response)
-                if (json.getString("status") == "success") {
-                    val userId = json.optString("user_id", "")
-                    sessionManager.saveUser(e, userId)
+                try {
+                    val json = JSONObject(response)
+                    if (json.getString("status") == "success") {
+                        val userId = json.optString("user_id", "")
+                        sessionManager.saveUser(email, userId, encodedImage) // save profile pic too
 
-                    Toast.makeText(this, "Registered Successfully!", Toast.LENGTH_LONG).show()
-                    startActivity(Intent(this, home::class.java))
-                    finish()
-                } else {
-                    Toast.makeText(this, json.getString("message"), Toast.LENGTH_LONG).show()
+                        Toast.makeText(this, "Registered Successfully!", Toast.LENGTH_LONG).show()
+                        startActivity(Intent(this, home::class.java))
+                        finish()
+                    } else {
+                        Toast.makeText(this, json.getString("message"), Toast.LENGTH_LONG).show()
+                    }
+                } catch (e: Exception) {
+                    Log.e("SIGNUP_ERROR", e.toString())
+                    Toast.makeText(this, "Parsing error", Toast.LENGTH_SHORT).show()
                 }
             },
             { error ->
-                Toast.makeText(this, "Error: ${error.message}", Toast.LENGTH_SHORT).show()
-                Log.e("VolleyError", error.toString())
-            }
-        ) {
+                Toast.makeText(this, "Network Error: ${error.message}", Toast.LENGTH_SHORT).show()
+                Log.e("SIGNUP_VOLLEY", error.toString())
+            }) {
+
             override fun getParams(): MutableMap<String, String> {
                 val params = HashMap<String, String>()
-                params["first_name"] = f
-                params["last_name"] = l
-                params["email"] = e
-                params["dob"] = d
-                params["phone"] = p
-                params["password"] = pass
-                params["profile_pic"] = encodedImage ?: ""
+                params["first_name"] = first
+                params["last_name"] = last
+                params["email"] = email
+                params["dob"] = dob
+                params["phone"] = phone
+                params["password"] = password
+                params["profile_pic"] = encodedImage ?: "" // send empty if none selected
                 return params
             }
         }

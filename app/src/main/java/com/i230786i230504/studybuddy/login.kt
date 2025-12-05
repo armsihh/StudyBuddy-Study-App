@@ -54,13 +54,15 @@ class login : AppCompatActivity() {
                     val json = JSONObject(response)
                     if (json.getString("status") == "success") {
                         val userId = json.getString("user_id")
-                        sessionManager.saveUser(e, userId)
-                        Log.d("Login", "User ID saved: $userId")
+                        val profilePic = json.getString("profile_pic")  // <-- Get Base64 pfp
+                        Log.d("PROFILE_PIC", profilePic)
 
+                        sessionManager.saveUser(e, userId, profilePic)  // <-- Save to session
                         Toast.makeText(this, "Login successful!", Toast.LENGTH_LONG).show()
                         startActivity(Intent(this, home::class.java))
                         finish()
-                    } else {
+                    }
+                    else {
                         Toast.makeText(this, json.getString("message"), Toast.LENGTH_LONG).show()
                     }
                 },

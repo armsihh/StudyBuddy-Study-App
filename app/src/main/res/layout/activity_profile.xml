@@ -31,7 +31,7 @@
 
         <!-- Greeting -->
         <TextView
-            android:id="@+id/tvGreeting"
+            android:id="@+id/greetingText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Hey, Areej."
@@ -62,8 +62,7 @@
                 android:layout_height="150dp"
                 android:src="@drawable/mypfp"
                 app:civ_border_color="@color/coral"
-                app:civ_border_width="5dp"
-                tools:ignore="MissingClass" />
+                app:civ_border_width="5dp" />
 
             <LinearLayout
                 android:layout_width="wrap_content"

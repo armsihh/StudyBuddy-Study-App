@@ -245,7 +245,8 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:paddingVertical="12dp"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:id="@+id/profileBtn">
 
                 <ImageView
                     android:layout_width="30dp"
@@ -270,7 +271,8 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:paddingVertical="12dp"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:id="@+id/settingsBtn">
 
                 <ImageView
                     android:layout_width="30dp"
@@ -300,7 +302,8 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="horizontal"
-            android:paddingVertical="16dp">
+            android:paddingVertical="16dp"
+            android:id="@+id/logoutBtn">
 
             <View
                 android:layout_width="match_parent"
