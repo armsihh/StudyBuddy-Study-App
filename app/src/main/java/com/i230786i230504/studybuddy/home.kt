@@ -54,13 +54,25 @@ class home : AppCompatActivity() {
             // Already on home
         }
 
+        val logoutpopupbtn = findViewById<LinearLayout>(R.id.logoutpopup)
         val logout = findViewById<RelativeLayout>(R.id.logoutBtn)
         logout.setOnClickListener {
-            sessionManager.logout() // clear session
-            val intent = Intent(this, login::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(intent)
-            finish()
+            logoutpopupbtn.visibility = LinearLayout.VISIBLE
+            val yesBtn = findViewById<TextView>(R.id.yesBtn)
+            val noBtn = findViewById<TextView>(R.id.noBtn)
+
+            yesBtn.setOnClickListener {
+                sessionManager.logout() // clear session
+                val intent = Intent(this, login::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
+                finish()
+            }
+
+            noBtn.setOnClickListener {
+                logoutpopupbtn.visibility = LinearLayout.GONE
+            }
+
         }
 
         val profilepage = findViewById<LinearLayout>(R.id.profileBtn)

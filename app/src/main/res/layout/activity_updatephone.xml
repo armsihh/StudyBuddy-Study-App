@@ -2,6 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/lightpeach"
     android:padding="16dp">
 
@@ -16,13 +17,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:padding="15dp">
 
             <ImageView
                 android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:background="@drawable/chevron_left"
-                android:backgroundTint="@color/coral" />
+                android:src="@drawable/chevron_left"
+                app:tint = "@color/coral"
+                android:id="@+id/backbtn"/>
 
             <TextView
                 android:layout_width="0dp"
@@ -32,7 +35,8 @@
                 android:textColor="@color/coral"
                 android:textStyle="bold"
                 android:textSize="18sp"
-                android:gravity="center" />
+                android:gravity="center"
+                android:fontFamily="@font/nunitosans_semibold"/>
         </LinearLayout>
 
         <!-- Divider -->
@@ -53,7 +57,8 @@
             android:text="Current Phone Number"
             android:fontFamily="@font/nunitosans_bold"
             android:textColor="@color/coral"
-            android:textSize="15sp" />
+            android:textSize="15sp"
+            />
 
         <EditText
             android:id="@+id/etCurrentPhone"

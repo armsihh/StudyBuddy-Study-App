@@ -43,10 +43,25 @@ class profile : AppCompatActivity() {
 
         findViewById<ImageView>(R.id.backbtn).setOnClickListener { finish() }
 
-        findViewById<RelativeLayout>(R.id.logoutBtn).setOnClickListener {
-            sessionManager.logout()
-            startActivity(Intent(this, login::class.java))
-            finish()
+        val logoutpopupbtn = findViewById<LinearLayout>(R.id.logoutpopup)
+        val logout = findViewById<RelativeLayout>(R.id.logoutBtn)
+        logout.setOnClickListener {
+            logoutpopupbtn.visibility = LinearLayout.VISIBLE
+            val yesBtn = findViewById<TextView>(R.id.yesBtn)
+            val noBtn = findViewById<TextView>(R.id.noBtn)
+
+            yesBtn.setOnClickListener {
+                sessionManager.logout() // clear session
+                val intent = Intent(this, login::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
+                finish()
+            }
+
+            noBtn.setOnClickListener {
+                logoutpopupbtn.visibility = LinearLayout.GONE
+            }
+
         }
 
         findViewById<LinearLayout>(R.id.btnEditProfile).setOnClickListener {

@@ -1,216 +1,221 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/coral_peach_gradient_background"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <LinearLayout
+    <!-- Main Scrollable Content -->
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal">
+        android:background="@drawable/coral_peach_gradient_background">
 
-        <ImageButton
-            android:layout_width="45dp"
-            android:layout_height="45dp"
-            android:src="@drawable/chevron_left"
-            android:background="@android:color/transparent"
-            app:tint="@color/neonyellow"
-            android:layout_margin="10dp"
-            android:scaleType="fitCenter"
-            android:id="@+id/backbtn"
-            android:layout_alignParentLeft="true"
-            android:layout_centerVertical="true"
-            />
-
-        <!-- Greeting -->
-        <TextView
-            android:id="@+id/greetingText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Hey, Areej."
-            android:textColor="@color/neonyellow"
-            android:textSize="24sp"
-            android:gravity="start"
-            android:layout_marginBottom="16dp"
-            android:layout_toRightOf="@id/backbtn"
-            android:fontFamily="@font/nunitosans_bold"
-            android:layout_centerVertical="true"/>
-    </RelativeLayout>
-        <!-- Profile Card -->
         <LinearLayout
-            android:id="@+id/profileCard"
             android:layout_width="match_parent"
-            android:layout_height="190dp"
-            android:orientation="horizontal"
-            android:background="@drawable/studysessionshape"
-            android:padding="15dp"
-            android:layout_margin="20dp"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="20dp"
-            android:backgroundTint="@color/dullyellow">
-
-            <de.hdodenhof.circleimageview.CircleImageView
-                android:id="@+id/profileImage"
-                android:layout_width="150dp"
-                android:layout_height="150dp"
-                android:src="@drawable/mypfp"
-                app:civ_border_color="@color/coral"
-                app:civ_border_width="5dp" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:layout_marginStart="15dp"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:id="@+id/profileName"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Areej Fahim"
-                    android:textSize="28sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/coral"
-                    android:layout_marginBottom="4dp"
-                    android:fontFamily="@font/nunitosans_bold"/>
-
-                <TextView
-                    android:id="@+id/profileEmail"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="hello123@gmail.com"
-                    android:textSize="14sp"
-                    android:textColor="@color/orange"
-                    android:fontFamily="@font/nunitosans_semibold"
-                    android:layout_marginBottom="2dp" />
-
-                <TextView
-                    android:id="@+id/profileInfo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="BS CS @ FAST NU"
-                    android:textSize="14sp"
-                    android:textColor="@color/grey"
-                    android:fontFamily="@font/nunitosans_bold"/>
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Buttons Row -->
-        <LinearLayout
-            android:id="@+id/topButtonsRow"
-            android:layout_width="match_parent"
-            android:layout_height="180dp"
-            android:orientation="horizontal"
-            android:weightSum="2"
-            android:layout_marginHorizontal="20dp"
-            android:layout_marginBottom="15dp">
-
-            <!-- Edit Profile -->
-            <LinearLayout
-                android:id="@+id/btnEditProfile"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:background="@drawable/studysessionshape"
-                android:backgroundTint="@color/lightpeach"
-                android:layout_marginEnd="10dp">
-
-                <RelativeLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    >
-                <ImageView
-                    android:id="@+id/iconEditProfile"
-                    android:layout_width="65dp"
-                    android:layout_height="75dp"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/coraldino"
-                    android:layout_centerInParent="true"/>
-                    <de.hdodenhof.circleimageview.CircleImageView
-                        android:layout_width="100dp"
-                        android:layout_height="100dp"
-                        app:civ_border_color="@color/lightcoral"
-                        android:src="@android:color/transparent"
-                        app:civ_border_width="5dp"
-                        ></de.hdodenhof.circleimageview.CircleImageView>
-                </RelativeLayout>
-
-                <TextView
-                    android:id="@+id/tvEditProfile"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Edit My Profile"
-                    android:textColor="@color/lightcoral"
-                    android:textSize="16sp"
-                    android:layout_marginTop="5dp"
-                    android:fontFamily="@font/nunitosans_bold"/>
-            </LinearLayout>
-
-            <!-- View Analytics -->
-            <LinearLayout
-                android:id="@+id/btnViewAnalytics"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:background="@drawable/studysessionshape"
-                android:backgroundTint="@color/peach"
-                android:layout_marginStart="10dp">
-
-                <ImageView
-                    android:id="@+id/iconViewAnalytics"
-                    android:layout_width="95dp"
-                    android:layout_height="95dp"
-                    android:src="@drawable/analytics_icon"
-                    app:tint="@color/coral" />
-
-                <TextView
-                    android:id="@+id/tvViewAnalytics"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="View My Analytics"
-                    android:textColor="@color/coral"
-                    android:textSize="16sp"
-                    android:layout_marginTop="5dp"
-                    android:fontFamily="@font/nunitosans_bold"/>
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Account Settings -->
-        <RelativeLayout
-            android:id="@+id/acctSettings"
-            android:layout_width="match_parent"
-            android:layout_height="100dp"
-            android:background="@drawable/studysessionshape"
-            android:backgroundTint="@color/coral"
-            android:layout_marginBottom="20dp"
-            android:layout_marginHorizontal="20dp">
-            <LinearLayout
-                android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+            <RelativeLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_centerInParent="true"
-                android:orientation="horizontal">
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
+
+                <ImageButton
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:src="@drawable/chevron_left"
+                    android:background="@android:color/transparent"
+                    app:tint="@color/neonyellow"
+                    android:layout_margin="10dp"
+                    android:scaleType="fitCenter"
+                    android:id="@+id/backbtn"
+                    android:layout_alignParentLeft="true"
+                    android:layout_centerVertical="true"
+                    />
+
+                <!-- Greeting -->
                 <TextView
+                    android:id="@+id/greetingText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Hey, Areej."
+                    android:textColor="@color/neonyellow"
+                    android:textSize="24sp"
+                    android:gravity="start"
+                    android:layout_marginBottom="16dp"
+                    android:layout_toRightOf="@id/backbtn"
+                    android:fontFamily="@font/nunitosans_bold"
+                    android:layout_centerVertical="true"/>
+            </RelativeLayout>
+            <!-- Profile Card -->
+            <LinearLayout
+                android:id="@+id/profileCard"
+                android:layout_width="match_parent"
+                android:layout_height="190dp"
+                android:orientation="horizontal"
+                android:background="@drawable/studysessionshape"
+                android:padding="15dp"
+                android:layout_margin="20dp"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="20dp"
+                android:backgroundTint="@color/dullyellow">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/profileImage"
+                    android:layout_width="150dp"
+                    android:layout_height="150dp"
+                    android:src="@drawable/mypfp"
+                    app:civ_border_color="@color/coral"
+                    app:civ_border_width="5dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:layout_marginStart="15dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/profileName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Areej Fahim"
+                        android:textSize="28sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/coral"
+                        android:layout_marginBottom="4dp"
+                        android:fontFamily="@font/nunitosans_bold"/>
+
+                    <TextView
+                        android:id="@+id/profileEmail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="hello123@gmail.com"
+                        android:textSize="14sp"
+                        android:textColor="@color/orange"
+                        android:fontFamily="@font/nunitosans_semibold"
+                        android:layout_marginBottom="2dp" />
+
+                    <TextView
+                        android:id="@+id/profileInfo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="BS CS @ FAST NU"
+                        android:textSize="14sp"
+                        android:textColor="@color/grey"
+                        android:fontFamily="@font/nunitosans_bold"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Buttons Row -->
+            <LinearLayout
+                android:id="@+id/topButtonsRow"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:orientation="horizontal"
+                android:weightSum="2"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginBottom="15dp">
+
+                <!-- Edit Profile -->
+                <LinearLayout
+                    android:id="@+id/btnEditProfile"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/studysessionshape"
+                    android:backgroundTint="@color/lightpeach"
+                    android:layout_marginEnd="10dp">
+
+                    <RelativeLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        >
+                        <ImageView
+                            android:id="@+id/iconEditProfile"
+                            android:layout_width="65dp"
+                            android:layout_height="75dp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/coraldino"
+                            android:layout_centerInParent="true"/>
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:layout_width="100dp"
+                            android:layout_height="100dp"
+                            app:civ_border_color="@color/lightcoral"
+                            android:src="@android:color/transparent"
+                            app:civ_border_width="5dp"
+                            ></de.hdodenhof.circleimageview.CircleImageView>
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/tvEditProfile"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Edit My Profile"
+                        android:textColor="@color/lightcoral"
+                        android:textSize="16sp"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="@font/nunitosans_bold"/>
+                </LinearLayout>
+
+                <!-- View Analytics -->
+                <LinearLayout
+                    android:id="@+id/btnViewAnalytics"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/studysessionshape"
+                    android:backgroundTint="@color/peach"
+                    android:layout_marginStart="10dp">
+
+                    <ImageView
+                        android:id="@+id/iconViewAnalytics"
+                        android:layout_width="95dp"
+                        android:layout_height="95dp"
+                        android:src="@drawable/analytics_icon"
+                        app:tint="@color/coral" />
+
+                    <TextView
+                        android:id="@+id/tvViewAnalytics"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="View My Analytics"
+                        android:textColor="@color/coral"
+                        android:textSize="16sp"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="@font/nunitosans_bold"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Account Settings -->
+            <RelativeLayout
+                android:id="@+id/acctSettings"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:background="@drawable/studysessionshape"
+                android:backgroundTint="@color/coral"
+                android:layout_marginBottom="20dp"
+                android:layout_marginHorizontal="20dp">
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Account Settings"
-                    android:textColor="@color/neonyellow"
-                    android:textSize="22sp"
-                    android:fontFamily="@font/nunitosans_bold"
-                    android:id="@+id/acctsettingsTxt"
-                    android:layout_marginRight="10dp"
-                    />
+                    android:layout_centerInParent="true"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Account Settings"
+                        android:textColor="@color/neonyellow"
+                        android:textSize="22sp"
+                        android:fontFamily="@font/nunitosans_bold"
+                        android:id="@+id/acctsettingsTxt"
+                        android:layout_marginRight="10dp"
+                        />
                     <ImageView
                         android:layout_width="30dp"
                         android:layout_height="30dp"
@@ -218,43 +223,119 @@
                         app:tint = "@color/neonyellow"
                         android:layout_marginLeft="10dp"
                         />
-            </LinearLayout>
+                </LinearLayout>
 
-        </RelativeLayout>
+            </RelativeLayout>
 
-        <!-- Logout -->
-        <RelativeLayout
-            android:id="@+id/logoutBtn"
-            android:layout_width="match_parent"
-            android:layout_height="100dp"
-            android:background="@drawable/studysessionshape"
-            android:backgroundTint="@color/neonyellow"
-            android:layout_marginHorizontal="20dp">
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerInParent="true"
-                android:orientation="horizontal">
-                <TextView
+            <!-- Logout -->
+            <RelativeLayout
+                android:id="@+id/logoutBtn"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:background="@drawable/studysessionshape"
+                android:backgroundTint="@color/neonyellow"
+                android:layout_marginHorizontal="20dp">
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Log Out"
-                    android:textColor="@color/lightcoral"
-                    android:textSize="22sp"
-                    android:fontFamily="@font/nunitosans_bold"
-                    android:id="@+id/logoutTxt"
-                    android:layout_marginRight="10dp"
-                    />
-                <ImageView
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:src="@drawable/log_out_icon"
-                    app:tint = "@color/lightcoral"
-                    android:layout_marginLeft="10dp"
-                    />
-            </LinearLayout>
+                    android:layout_centerInParent="true"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Log Out"
+                        android:textColor="@color/lightcoral"
+                        android:textSize="22sp"
+                        android:fontFamily="@font/nunitosans_bold"
+                        android:id="@+id/logoutTxt"
+                        android:layout_marginRight="10dp"
+                        />
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/log_out_icon"
+                        app:tint = "@color/lightcoral"
+                        android:layout_marginLeft="10dp"
+                        />
+                </LinearLayout>
 
-        </RelativeLayout>
+            </RelativeLayout>
+
+
 
         </LinearLayout>
-</ScrollView>
+
+    </ScrollView>
+
+    <!-- Logout Popup -->
+    <LinearLayout
+        android:id="@+id/logoutpopup"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:background="#807B3E3E"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="20dp">
+
+        <LinearLayout
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/delete_popup_bg">
+
+            <TextView
+                android:id="@+id/deleteMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Are you sure you want to log out? Your ongoing study session will be reset."
+                android:textAlignment="center"
+                android:textColor="@color/coral"
+                android:fontFamily="@font/nunitosans_bold"
+                android:textSize="16sp"
+                android:lineSpacingExtra="4dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="20dp"
+                android:paddingHorizontal="30dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="2">
+
+                <TextView
+                    android:id="@+id/yesBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Yes"
+                    android:textColor="@color/coral"
+                    android:fontFamily="@font/nunitosans_bold"
+                    android:textSize="16sp"
+                    android:background="@drawable/delete_popup_button_bg_left" />
+
+                <View
+                    android:layout_width="2dp"
+                    android:layout_height="match_parent"
+                    android:background="@color/dullyellow" />
+
+                <TextView
+                    android:id="@+id/noBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="No"
+                    android:textColor="@color/coral"
+                    android:fontFamily="@font/nunitosans_bold"
+                    android:textSize="16sp"
+                    android:background="@drawable/delete_popup_button_bg_right" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>

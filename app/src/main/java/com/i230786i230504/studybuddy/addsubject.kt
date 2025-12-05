@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
+import org.json.JSONObject
 import java.util.*
 
 class addsubject : AppCompatActivity() {
@@ -171,11 +172,16 @@ class addsubject : AppCompatActivity() {
 
             val request = object : StringRequest(Method.POST, url,
                 { response ->
-                    Toast.makeText(this, "subject added", Toast.LENGTH_SHORT).show()
-                    finish()
+                    val json = JSONObject(response)
+                    if (json.optBoolean("success")) {
+                        Toast.makeText(this, "Subject added", Toast.LENGTH_SHORT).show()
+                        finish()  // finish activity only after success
+                    } else {
+                        Toast.makeText(this, json.optString("error", "Unknown error"), Toast.LENGTH_SHORT).show()
+                    }
                 },
                 { error ->
-                    Toast.makeText(this, "error: ${error.message}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Network error: ${error.message}", Toast.LENGTH_SHORT).show()
                 }
             ) {
                 override fun getParams(): MutableMap<String, String> {
@@ -186,20 +192,18 @@ class addsubject : AppCompatActivity() {
                     map["material_count"] = "0"
                     map["date_added"] = dateAdded.toString()
 
-                    when {
-                        selectedImageBase64 != null -> {
-                            map["cover_type"] = "image"
-                            map["cover_value"] = selectedImageBase64!!
-                        }
-                        selectedColor != null -> {
-                            map["cover_type"] = "color"
-                            map["cover_value"] = selectedColor!!
-                        }
+                    if (selectedImageBase64 != null) {
+                        map["cover_type"] = "image"
+                        map["cover_value"] = selectedImageBase64!!
+                    } else if (selectedColor != null) {
+                        map["cover_type"] = "color"
+                        map["cover_value"] = selectedColor!!
                     }
 
                     return map
                 }
             }
+
 
             Volley.newRequestQueue(this).add(request)
         }
