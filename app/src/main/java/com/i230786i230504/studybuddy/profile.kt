@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.util.Base64
 import android.util.Log
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -20,45 +21,74 @@ class profile : AppCompatActivity() {
 
     private val TAG = "PROFILECHECK"
 
+    private lateinit var pfp: de.hdodenhof.circleimageview.CircleImageView
+    private lateinit var name: TextView
+    private lateinit var email: TextView
+    private lateinit var eduinfo: TextView
+    private lateinit var greeting: TextView
+
+    private lateinit var sessionManager: SessionManager
+    private var userId: String? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profile)
 
-        val pfp = findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.profileImage)
-        val name = findViewById<TextView>(R.id.profileName)
-        val email = findViewById<TextView>(R.id.profileEmail)
-        val eduinfo = findViewById<TextView>(R.id.profileInfo)
+        sessionManager = SessionManager(this)
+        userId = sessionManager.getUserId()
+
+        pfp = findViewById(R.id.profileImage)
+        name = findViewById(R.id.profileName)
+        email = findViewById(R.id.profileEmail)
+        eduinfo = findViewById(R.id.profileInfo)
+        greeting = findViewById(R.id.greetingText)
+
         val backbtn = findViewById<ImageView>(R.id.backbtn)
+        backbtn.setOnClickListener { finish() }
+
         val logout = findViewById<RelativeLayout>(R.id.logoutBtn)
         logout.setOnClickListener {
-            SessionManager(this).logout()
+            sessionManager.logout()
             startActivity(Intent(this, login::class.java))
             finish()
         }
 
+        findViewById<LinearLayout>(R.id.btnEditProfile).setOnClickListener {
+            startActivity(Intent(this, editprofile::class.java))
+        }
 
+        findViewById<LinearLayout>(R.id.btnViewAnalytics).setOnClickListener {
+            startActivity(Intent(this, analytics::class.java))
+        }
 
-        val sessionManager = SessionManager(this)
-        val userId = sessionManager.getUserId() ?: run {
-            Log.e(TAG, "User ID not found in session")
+        val accsettings= findViewById<RelativeLayout>(R.id.acctSettings)
+        accsettings.setOnClickListener {
+            startActivity(Intent(this, accountsettings::class.java))
+        }
+
+        if (userId == null) {
+            Toast.makeText(this, "User not logged in", Toast.LENGTH_SHORT).show()
             return
         }
 
-        Log.d(TAG, "Fetching profile for user ID: $userId")
-        backbtn.setOnClickListener { finish() }
+        loadUserData()
+    }
 
+    // ------------------------------------------------
+    //                LOAD USER PROFILE
+    // ------------------------------------------------
+    private fun loadUserData() {
         val url = BaseURL.BASE_URL + "get_user_profile.php"
+
         val req = object : StringRequest(
             Request.Method.POST, url,
             { response ->
                 Log.d(TAG, "API Response: $response")
-
                 try {
                     val obj = JSONObject(response)
 
                     if (obj.getString("status") != "success") {
-                        Log.e(TAG, "API returned failure")
-                        Toast.makeText(this, "Error fetching profile", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, "Failed to load profile", Toast.LENGTH_SHORT).show()
                     }
 
                     val user = obj.getJSONObject("user")
@@ -67,58 +97,15 @@ class profile : AppCompatActivity() {
                     val emailStr = user.getString("email")
                     var profilePic = user.optString("profile_pic", "")
 
-                    var greeting = findViewById<TextView>(R.id.greetingText)
                     greeting.text = "Hey, $first."
-
-
                     name.text = "$first $last"
                     email.text = emailStr
 
-                    Log.d(TAG, "Profile pic raw length: ${profilePic.length}")
-
-                    // ----- BASE64 FIX -----
-                    if (profilePic.isNotEmpty()) {
-                        try {
-                            // remove prefix if exists
-                            profilePic = profilePic.substringAfter(",", profilePic)
-                            Log.d(TAG, "Cleaned base64 length: ${profilePic.length}")
-
-                            val bytes = Base64.decode(profilePic, Base64.DEFAULT)
-                            Log.d(TAG, "Decoded bytes: ${bytes.size}")
-
-                            val bitmap = safeDecodeBitmap(bytes)
-                            if (bitmap != null) {
-                                pfp.setImageBitmap(bitmap)
-                                Log.d(TAG, "Bitmap set successfully")
-                            } else {
-                                Log.e(TAG, "Bitmap decode returned null")
-                                pfp.setImageResource(R.drawable.coraldino)
-                            }
-
-                        } catch (e: Exception) {
-                            Log.e(TAG, "Decode Exception: ${e.message}")
-                            pfp.setImageResource(R.drawable.coraldino)
-                        }
-                    } else {
-                        Log.d(TAG, "No profile picture, using fallback")
-                        pfp.setImageResource(R.drawable.coraldino)
-                    }
-
-                    // EDUCATION
-                    val eduArray = obj.getJSONArray("education")
-                    if (eduArray.length() > 0) {
-                        val e = eduArray.getJSONObject(0)
-                        val level = e.getString("level")
-                        val program = e.getString("program")
-                        val institute = e.getString("institute")
-                        eduinfo.text = "$level in $program\n$institute"
-                    } else {
-                        eduinfo.text = "No education info"
-                    }
+                    loadProfilePicture(profilePic)
+                    loadEducation(obj)
 
                 } catch (e: Exception) {
                     Log.e(TAG, "JSON Error: ${e.message}")
-                    Toast.makeText(this, "Parsing error", Toast.LENGTH_SHORT).show()
                 }
             },
             { error ->
@@ -127,28 +114,75 @@ class profile : AppCompatActivity() {
             }
         ) {
             override fun getParams(): MutableMap<String, String> =
-                hashMapOf("user_id" to userId)
+                hashMapOf("user_id" to userId!!)
         }
 
         Volley.newRequestQueue(this).add(req)
     }
 
+    // ------------------------------------------------
+    //            PROFILE PICTURE DECODING
+    // ------------------------------------------------
+    private fun loadProfilePicture(base64Str: String) {
+        if (base64Str.isEmpty()) {
+            pfp.setImageResource(R.drawable.coraldino)
+            return
+        }
 
-    // ---- SAFE BITMAP DECODER ----
+        try {
+            val cleaned = base64Str.substringAfter(",")
+            val bytes = Base64.decode(cleaned, Base64.DEFAULT)
+
+            val bitmap = safeDecodeBitmap(bytes)
+            if (bitmap != null) pfp.setImageBitmap(bitmap)
+            else pfp.setImageResource(R.drawable.coraldino)
+
+        } catch (e: Exception) {
+            Log.e(TAG, "Decode error: ${e.message}")
+            pfp.setImageResource(R.drawable.coraldino)
+        }
+    }
+
     private fun safeDecodeBitmap(bytes: ByteArray): Bitmap? {
         return try {
             val opts = BitmapFactory.Options()
             opts.inSampleSize = calculateSampleSize(bytes)
             BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
         } catch (e: Exception) {
-            Log.e(TAG, "Bitmap decode crash: ${e.message}")
+            Log.e(TAG, "Bitmap error: ${e.message}")
             null
         }
     }
 
     private fun calculateSampleSize(bytes: ByteArray): Int {
-        return if (bytes.size > 1024 * 1024) 4   // > 1MB = scale 4x
-        else if (bytes.size > 500_000) 2        // > 500KB = scale 2x
-        else 1
+        return when {
+            bytes.size > 1_000_000 -> 4
+            bytes.size > 500_000 -> 2
+            else -> 1
+        }
+    }
+
+    // ------------------------------------------------
+    //              EDUCATION INFO HANDLER
+    // ------------------------------------------------
+    private fun loadEducation(obj: JSONObject) {
+        val eduArray = obj.getJSONArray("education")
+
+        if (eduArray.length() == 0) {
+            eduinfo.text = "Education info incomplete"
+            return
+        }
+
+        val e = eduArray.getJSONObject(0)
+        val level = e.getString("level")
+        val program = e.getString("program")
+        val institute = e.getString("institute")
+
+        // If any field is empty → incomplete
+        if (level.isBlank() || program.isBlank() || institute.isBlank()) {
+            eduinfo.text = "Education info incomplete"
+        } else {
+            eduinfo.text = "$level in $program\n$institute"
+        }
     }
 }

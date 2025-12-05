@@ -42,7 +42,9 @@ class subjects : AppCompatActivity() {
 
         val url = BaseURL.BASE_URL + "getsubjects.php?user_id=$userId"
 
-        val request = StringRequest(url,
+        val request = StringRequest(
+            com.android.volley.Request.Method.GET,
+            url,
             { response ->
                 try {
                     val obj = JSONObject(response)
@@ -70,12 +72,14 @@ class subjects : AppCompatActivity() {
                         recyclerView.adapter = SubjectAdapter(subjectList)
                     }
                 } catch (e: Exception) {
-                    Toast.makeText(this, "Parse error", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Parse error: ${e.message}", Toast.LENGTH_SHORT).show()
                 }
             },
-            {
+            { error ->
                 Toast.makeText(this, "Network error", Toast.LENGTH_SHORT).show()
-            })
+            }
+        )
+
 
         Volley.newRequestQueue(this).add(request)
     }

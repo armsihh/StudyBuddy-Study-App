@@ -1,6 +1,7 @@
 package com.i230786i230504.studybuddy
 
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.LinearLayout
@@ -89,6 +90,8 @@ class focusmodesessionhistory : AppCompatActivity() {
 
     private fun clearSessions() {
         val userId = SessionManager(this).getUserId()?.toInt() ?: return
+        Log.d("USERIFFROMSESSION", "userId: $userId")
+
         val url = BaseURL.BASE_URL + "clear_focus_sessions.php"
 
         val req = object : StringRequest(

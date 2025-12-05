@@ -1,7 +1,6 @@
 package com.i230786i230504.studybuddy
 
 import android.content.Intent
-import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
 import android.util.Base64
@@ -12,7 +11,6 @@ import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import org.json.JSONObject
-import java.io.ByteArrayOutputStream
 
 class signup : AppCompatActivity() {
 
@@ -36,7 +34,7 @@ class signup : AppCompatActivity() {
         val password = findViewById<EditText>(R.id.passwordInput)
         val signUpBtn = findViewById<Button>(R.id.signUpButton)
 
-        // Pick image from gallery
+        // Open gallery picker
         profilePic.setOnClickListener {
             val galleryIntent = Intent(Intent.ACTION_PICK)
             galleryIntent.type = "image/*"
@@ -51,7 +49,9 @@ class signup : AppCompatActivity() {
             val p = phone.text.toString().trim()
             val pass = password.text.toString().trim()
 
-            if (f.isEmpty() || l.isEmpty() || e.isEmpty() || d.isEmpty() || p.isEmpty() || pass.isEmpty()) {
+            if (f.isEmpty() || l.isEmpty() || e.isEmpty()
+                || d.isEmpty() || p.isEmpty() || pass.isEmpty()
+            ) {
                 Toast.makeText(this, "Please fill all fields!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
@@ -66,11 +66,18 @@ class signup : AppCompatActivity() {
         if (requestCode == PICK_IMAGE && resultCode == RESULT_OK) {
             val imageUri: Uri? = data?.data
             if (imageUri != null) {
-                profilePic.setImageURI(imageUri)
+                try {
+                    profilePic.setImageURI(imageUri)
+                    val inputStream = contentResolver.openInputStream(imageUri)
+                    val bytes = inputStream?.readBytes()
 
-                val inputStream = contentResolver.openInputStream(imageUri)
-                val imageBytes = inputStream!!.readBytes()
-                encodedImage = Base64.encodeToString(imageBytes, Base64.NO_WRAP) // NO_WRAP is cleaner for API
+                    if (bytes != null) {
+                        encodedImage = Base64.encodeToString(bytes, Base64.NO_WRAP)
+                    }
+
+                } catch (e: Exception) {
+                    Log.e("IMAGE_ERROR", e.toString())
+                }
             }
         }
     }
@@ -87,12 +94,16 @@ class signup : AppCompatActivity() {
                 try {
                     val json = JSONObject(response)
                     if (json.getString("status") == "success") {
+
                         val userId = json.optString("user_id", "")
-                        sessionManager.saveUser(email, userId, encodedImage) // save profile pic too
+
+                        // Save session (no pic here)
+                        sessionManager.saveUser(email, userId)
 
                         Toast.makeText(this, "Registered Successfully!", Toast.LENGTH_LONG).show()
                         startActivity(Intent(this, home::class.java))
                         finish()
+
                     } else {
                         Toast.makeText(this, json.getString("message"), Toast.LENGTH_LONG).show()
                     }
@@ -114,7 +125,7 @@ class signup : AppCompatActivity() {
                 params["dob"] = dob
                 params["phone"] = phone
                 params["password"] = password
-                params["profile_pic"] = encodedImage ?: "" // send empty if none selected
+                params["profile_pic"] = encodedImage ?: ""  // send empty if none selected
                 return params
             }
         }
