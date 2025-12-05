@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
+import com.google.firebase.messaging.FirebaseMessaging
 import org.json.JSONObject
 
 class login : AppCompatActivity() {
@@ -53,14 +54,23 @@ class login : AppCompatActivity() {
                     val json = JSONObject(response)
                     if (json.getString("status") == "success") {
                         val userId = json.getString("user_id")
-                        val profilePicPath = json.optString("profile_pic", "") // <-- path in uploads/profilepics/
+                        val profilePicPath = json.optString("profile_pic", "")
 
-                        // Save session with profile pic path
+                        // Save session locally
                         sessionManager.saveUser(e, userId, profilePicPath)
+
+                        // 🔥 Fetch and send FCM token to server
+                        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+                            if (task.isSuccessful) {
+                                val fcmToken = task.result ?: return@addOnCompleteListener
+                                sendFCMTokenToServer(userId, fcmToken)
+                            }
+                        }
 
                         Toast.makeText(this, "Login successful!", Toast.LENGTH_LONG).show()
                         startActivity(Intent(this, home::class.java))
                         finish()
+
                     } else {
                         Toast.makeText(this, json.getString("message"), Toast.LENGTH_LONG).show()
                     }
@@ -79,5 +89,24 @@ class login : AppCompatActivity() {
 
             Volley.newRequestQueue(this).add(request)
         }
+    }
+
+    private fun sendFCMTokenToServer(userId: String, token: String) {
+        val url = BaseURL.BASE_URL + "update_fcm_token.php"
+
+        val request = object : StringRequest(
+            Request.Method.POST, url,
+            { /* Success, no UI needed */ },
+            { error -> error.printStackTrace() }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                return hashMapOf(
+                    "user_id" to userId,
+                    "fcm_token" to token
+                )
+            }
+        }
+
+        Volley.newRequestQueue(this).add(request)
     }
 }

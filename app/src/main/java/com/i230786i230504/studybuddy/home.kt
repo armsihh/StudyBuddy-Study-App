@@ -12,80 +12,74 @@ import androidx.recyclerview.widget.RecyclerView
 import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
+import com.android.volley.toolbox.JsonArrayRequest
 import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class home : AppCompatActivity() {
 
     private lateinit var recyclerView: RecyclerView
     private lateinit var adapter: HomeTasksAdapter
-    private val incompleteTasks = ArrayList<TaskModel>()
-
+    private lateinit var sessionManager: SessionManager
     private lateinit var greetingText: TextView
+
+    private val incompleteTasks = ArrayList<TaskModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
 
-        greetingText = findViewById(R.id.greetingText) // make sure you have this TextView in XML
-
-        val sessionManager = SessionManager(this)
+        sessionManager = SessionManager(this)
         val userId = sessionManager.getUserId() ?: return
 
-        fetchUserName(userId) // fetch first name for greeting
+        greetingText = findViewById(R.id.greetingText)
+        fetchUserName(userId)
 
-        // Bottom Nav Buttons
+        // Setup Bottom Navigation
         findViewById<ImageView>(R.id.tasksBtn).setOnClickListener {
             startActivity(Intent(this, taskspage::class.java))
         }
-
         findViewById<ImageView>(R.id.studysessionBtn).setOnClickListener {
             startActivity(Intent(this, studysessions::class.java))
         }
-
         findViewById<ImageView>(R.id.calendarBtn).setOnClickListener {
             startActivity(Intent(this, calender::class.java))
         }
-
         findViewById<ImageView>(R.id.notifsBtn).setOnClickListener {
             startActivity(Intent(this, notifspage::class.java))
         }
-
         findViewById<ImageView>(R.id.homeBtn).setOnClickListener {
-            // Already on home
+            // Already here
         }
 
-        val logoutpopupbtn = findViewById<LinearLayout>(R.id.logoutpopup)
-        val logout = findViewById<RelativeLayout>(R.id.logoutBtn)
-        logout.setOnClickListener {
-            logoutpopupbtn.visibility = LinearLayout.VISIBLE
-            val yesBtn = findViewById<TextView>(R.id.yesBtn)
-            val noBtn = findViewById<TextView>(R.id.noBtn)
+        // Logout Popup
+        val logoutPopup = findViewById<LinearLayout>(R.id.logoutpopup)
+        findViewById<RelativeLayout>(R.id.logoutBtn).setOnClickListener {
+            logoutPopup.visibility = LinearLayout.VISIBLE
 
-            yesBtn.setOnClickListener {
-                sessionManager.logout() // clear session
+            findViewById<TextView>(R.id.yesBtn).setOnClickListener {
+                sessionManager.logout()
                 val intent = Intent(this, login::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 startActivity(intent)
                 finish()
             }
-
-            noBtn.setOnClickListener {
-                logoutpopupbtn.visibility = LinearLayout.GONE
+            findViewById<TextView>(R.id.noBtn).setOnClickListener {
+                logoutPopup.visibility = LinearLayout.GONE
             }
-
         }
 
-        val profilepage = findViewById<LinearLayout>(R.id.profileBtn)
-        profilepage.setOnClickListener {
+        // Menu Buttons
+        findViewById<LinearLayout>(R.id.profileBtn).setOnClickListener {
             startActivity(Intent(this, profile::class.java))
         }
-
-        val settingspage = findViewById<LinearLayout>(R.id.settingsBtn)
-        settingspage.setOnClickListener {
+        findViewById<LinearLayout>(R.id.settingsBtn).setOnClickListener {
             startActivity(Intent(this, settings::class.java))
         }
 
-        // Recycler Setup
+        // Recycler
         recyclerView = findViewById(R.id.tasksRecyclerView)
         recyclerView.layoutManager = LinearLayoutManager(this)
         adapter = HomeTasksAdapter(this, incompleteTasks)
@@ -100,25 +94,36 @@ class home : AppCompatActivity() {
     }
 
     private fun loadIncompleteTasks() {
-        val url = BaseURL.BASE_URL + "fetch_incomplete_tasks.php"
+        val userId = sessionManager.getUserId() ?: return
+        val url = BaseURL.BASE_URL + "fetch_incomplete_tasks.php?user_id=$userId"
 
-        val request = com.android.volley.toolbox.JsonArrayRequest(
+        val request = JsonArrayRequest(
             url,
             { response ->
                 incompleteTasks.clear()
+
+                val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()) // match DB format
+                val today = sdf.parse(sdf.format(Date()))!!  // Convert today to same format
+
                 for (i in 0 until response.length()) {
                     val obj = response.getJSONObject(i)
 
-                    val task = TaskModel(
-                        obj.getInt("id"),
-                        obj.getString("title"),
-                        obj.getString("description"),
-                        obj.getString("due_date"),
-                        obj.getString("due_time"),
-                        obj.getInt("is_completed")
-                    )
+                    val taskDueDateStr = obj.getString("due_date")
+                    val dueDate = sdf.parse(taskDueDateStr)
 
-                    incompleteTasks.add(task)
+                    // Only add tasks that are due today or later
+                    if (dueDate != null && !dueDate.before(today)) {
+                        incompleteTasks.add(
+                            TaskModel(
+                                obj.getInt("id"),
+                                obj.getString("title"),
+                                obj.getString("description"),
+                                obj.getString("due_date"),
+                                obj.getString("due_time"),
+                                obj.getInt("is_completed")
+                            )
+                        )
+                    }
                 }
 
                 adapter.notifyDataSetChanged()
@@ -128,6 +133,7 @@ class home : AppCompatActivity() {
 
         Volley.newRequestQueue(this).add(request)
     }
+
 
     private fun fetchUserName(userId: String) {
         val url = BaseURL.BASE_URL + "get_user_profile.php"

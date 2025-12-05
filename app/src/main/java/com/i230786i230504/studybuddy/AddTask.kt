@@ -9,9 +9,13 @@ import org.json.JSONObject
 
 class AddTask : AppCompatActivity() {
 
+    private lateinit var sessionManager: SessionManager
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_task)
+
+        sessionManager = SessionManager(this)
 
         val etTitle = findViewById<EditText>(R.id.etNewPhone)
         val etDesc = findViewById<EditText>(R.id.desc)
@@ -38,21 +42,26 @@ class AddTask : AppCompatActivity() {
     }
 
     private fun addTaskToServer(title: String, desc: String, date: String, time: String) {
+        val userId = sessionManager.getUserId() ?: ""
         val url = BaseURL.BASE_URL + "insert_task.php"
 
         val req = object : StringRequest(
             Method.POST, url,
             { response ->
-                val obj = JSONObject(response)
-                if (obj.getString("status") == "success") {
-                    Toast.makeText(this, "Task Added!", Toast.LENGTH_SHORT).show()
-                    finish()
-                } else {
-                    Toast.makeText(this, "Error adding task.", Toast.LENGTH_SHORT).show()
+                try {
+                    val obj = JSONObject(response)
+                    if (obj.getString("status") == "success") {
+                        Toast.makeText(this, "Task Added Successfully!", Toast.LENGTH_SHORT).show()
+                        finish()
+                    } else {
+                        Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                    }
+                } catch (e: Exception) {
+                    Toast.makeText(this, "Parsing Error!", Toast.LENGTH_SHORT).show()
                 }
             },
             {
-                Toast.makeText(this, "Server Error", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Network Error!", Toast.LENGTH_SHORT).show()
             }
         ) {
             override fun getParams(): MutableMap<String, String> {
@@ -61,6 +70,7 @@ class AddTask : AppCompatActivity() {
                 data["description"] = desc
                 data["due_date"] = date
                 data["due_time"] = time
+                data["user_id"] = userId
                 return data
             }
         }

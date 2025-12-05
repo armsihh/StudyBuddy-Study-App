@@ -1,12 +1,18 @@
 package com.i230786i230504.studybuddy
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
+import android.os.Build
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.app.NotificationCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
@@ -31,35 +37,32 @@ class TasksAdapter(
 
     override fun onBindViewHolder(holder: TaskHolder, position: Int) {
         val task = taskList[position]
-
         holder.tvTitle.text = task.title
 
-        // --- circle icon based on completion ---
-        if (task.is_completed == 1) {
-            holder.circle.setImageResource(R.drawable.ellipse_filled)
-        } else {
-            holder.circle.setImageResource(R.drawable.ellipse_3)
+        // Set circle UI
+        holder.circle.setImageResource(
+            if (task.is_completed == 1) R.drawable.ellipse_filled else R.drawable.ellipse_3
+        )
+
+        // 🔹 DEBUG CLICK — only show notification
+        holder.itemView.setOnClickListener {
+            Toast.makeText(context, "Clicked: ${task.title}", Toast.LENGTH_SHORT).show()
+            showTaskNotification(task)
         }
 
-        // --- EDIT BUTTON BEHAVIOUR ---
-        if (task.is_completed == 1) {
-            // completed: visually disabled + no edit
-            holder.editBtn.alpha = 0.4f
-            holder.editBtn.isEnabled = false
-            holder.editBtn.setOnClickListener {
+        // 🔹 EDIT BUTTON — only open edit screen
+        holder.editBtn.setOnClickListener {
+            if (task.is_completed == 1) {
                 Toast.makeText(context, "Completed tasks cannot be edited", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
-        } else {
-            // uncompleted: normal edit
-            holder.editBtn.alpha = 1f
-            holder.editBtn.isEnabled = true
-            holder.editBtn.setOnClickListener {
-                onEditClicked(task)
-            }
+            Toast.makeText(context, "Editing: ${task.title}", Toast.LENGTH_SHORT).show()
+            onEditClicked(task)
         }
 
-        // --- toggle completion when circle clicked ---
+        // 🔹 Toggle completion on circle
         holder.circle.setOnClickListener {
+            Toast.makeText(context, "Toggle: ${task.title}", Toast.LENGTH_SHORT).show()
             toggleTaskCompleted(task, position)
         }
     }
@@ -68,28 +71,60 @@ class TasksAdapter(
 
     private fun toggleTaskCompleted(task: TaskModel, position: Int) {
         val newStatus = if (task.is_completed == 1) 0 else 1
-        val url = BaseURL.BASE_URL + "mark_complete.php"
+
+        Toast.makeText(context, "Updating DB: ${task.title}", Toast.LENGTH_SHORT).show()
 
         val request = object : StringRequest(
-            Method.POST, url,
+            Method.POST,
+            BaseURL.BASE_URL + "mark_complete.php",
             {
                 task.is_completed = newStatus
                 notifyItemChanged(position)
-                val msg = if (newStatus == 1) "Task marked as completed" else "Task marked as not completed"
-                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "Updated: ${task.title}", Toast.LENGTH_SHORT).show()
             },
             {
-                Toast.makeText(context, "Failed to update task", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "DB FAIL! ${task.title}", Toast.LENGTH_SHORT).show()
             }
         ) {
             override fun getParams(): MutableMap<String, String> {
-                val data = HashMap<String, String>()
-                data["id"] = task.id.toString()
-                data["is_completed"] = newStatus.toString()
-                return data
+                return hashMapOf(
+                    "id" to task.id.toString(),
+                    "is_completed" to newStatus.toString()
+                )
             }
         }
 
         Volley.newRequestQueue(context).add(request)
+    }
+
+    /** 🔔 LOCAL NOTIFICATION to debug */
+    private fun showTaskNotification(task: TaskModel) {
+
+        Toast.makeText(context, "Notif for: ${task.title}", Toast.LENGTH_SHORT).show()
+
+        val channelId = "task_reminder_channel"
+        val nm =
+            context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            nm.createNotificationChannel(
+                NotificationChannel(
+                    channelId,
+                    "Task Notifs",
+                    NotificationManager.IMPORTANCE_HIGH
+                )
+            )
+        }
+
+        val dueMsg = "Due on ${task.due_date} at ${task.due_time}"
+
+        val notif = NotificationCompat.Builder(context, channelId)
+            .setSmallIcon(R.drawable.vector)
+            .setContentTitle(task.title)
+            .setContentText(dueMsg)
+            .setAutoCancel(true)
+            .build()
+
+        nm.notify(task.id, notif)
     }
 }

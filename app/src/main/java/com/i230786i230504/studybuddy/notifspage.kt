@@ -23,6 +23,8 @@ class notifspage : AppCompatActivity() {
     private lateinit var adapterDueSoon: DueSoonAdapter
     private lateinit var adapterMissed: MissedAdapter
 
+    private lateinit var sessionManager: SessionManager
+
     private val doneList = ArrayList<TaskModel>()
     private val dueSoonList = ArrayList<TaskModel>()
     private val missedList = ArrayList<TaskModel>()
@@ -31,53 +33,41 @@ class notifspage : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_notifspage)
 
+        sessionManager = SessionManager(this)
+
         // bottom nav
-        val tasksBtn = findViewById<ImageView>(R.id.tasksBtn)
-        tasksBtn.setOnClickListener {
+        findViewById<ImageView>(R.id.tasksBtn).setOnClickListener {
             startActivity(Intent(this, taskspage::class.java))
         }
-
-        val studysessionScreen = findViewById<ImageView>(R.id.studysessionBtn)
-        studysessionScreen.setOnClickListener {
+        findViewById<ImageView>(R.id.studysessionBtn).setOnClickListener {
             startActivity(Intent(this, studysessions::class.java))
         }
-
-        val calendarScreen = findViewById<ImageView>(R.id.calendarBtn)
-        calendarScreen.setOnClickListener {
+        findViewById<ImageView>(R.id.calendarBtn).setOnClickListener {
             startActivity(Intent(this, calender::class.java))
         }
-
-        val notifsScreen = findViewById<ImageView>(R.id.notifsBtn)
-        notifsScreen.setOnClickListener {
+        findViewById<ImageView>(R.id.notifsBtn).setOnClickListener {
             // already here
         }
-
-        val homeScreen = findViewById<ImageView>(R.id.homeBtn)
-        homeScreen.setOnClickListener {
+        findViewById<ImageView>(R.id.homeBtn).setOnClickListener {
             startActivity(Intent(this, home::class.java))
             finish()
         }
 
-        // RecyclerViews
         recyclerDone = findViewById(R.id.recyclerDone)
-        recyclerDone.layoutManager = LinearLayoutManager(this)
-
         recyclerDueSoon = findViewById(R.id.recyclerDueSoon)
-        recyclerDueSoon.layoutManager = LinearLayoutManager(this)
-
         recyclerMissed = findViewById(R.id.recyclerMissed)
+
+        recyclerDone.layoutManager = LinearLayoutManager(this)
+        recyclerDueSoon.layoutManager = LinearLayoutManager(this)
         recyclerMissed.layoutManager = LinearLayoutManager(this)
 
-// Attach the different adapters
-        adapterDone = DoneRecentlyAdapter( doneList)
-        adapterDueSoon = DueSoonAdapter( dueSoonList)
-        adapterMissed = MissedAdapter( missedList)
-
+        adapterDone = DoneRecentlyAdapter(doneList)
+        adapterDueSoon = DueSoonAdapter(dueSoonList)
+        adapterMissed = MissedAdapter(missedList)
 
         recyclerDone.adapter = adapterDone
         recyclerDueSoon.adapter = adapterDueSoon
         recyclerMissed.adapter = adapterMissed
-
 
         loadNotifications()
     }
@@ -88,21 +78,20 @@ class notifspage : AppCompatActivity() {
     }
 
     private fun loadNotifications() {
-        val url = BaseURL.BASE_URL + "fetch_tasks.php"
+        val userId = sessionManager.getUserId() ?: return
+        val url = BaseURL.BASE_URL + "fetch_tasks.php?user_id=$userId"
 
         val request = JsonArrayRequest(
             url,
             { response ->
+
                 doneList.clear()
                 dueSoonList.clear()
                 missedList.clear()
 
-                val sdfToday = SimpleDateFormat("yyyy/MM/dd", Locale.getDefault())
-                val currentDate = Date()  // Get today's date
-                val today = Calendar.getInstance()
-                today.time = currentDate
-                val todayStr = sdfToday.format(today.time)
+                val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
 
+                val today = Date()
 
                 for (i in 0 until response.length()) {
                     val obj = response.getJSONObject(i)
@@ -116,50 +105,27 @@ class notifspage : AppCompatActivity() {
                         obj.getInt("is_completed")
                     )
 
-                    val taskDueDateStr = task.due_date
-
                     try {
-                        // Parse the task due date from the server (assuming the format is yyyy-MM-dd)
-                        val sdfDueDate = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-                        val taskDueDate = sdfDueDate.parse(taskDueDateStr)
-                        val taskDueDateFormatted = SimpleDateFormat("yyyy/MM/dd", Locale.getDefault()).format(taskDueDate)
+                        val dueDate = sdf.parse(task.due_date)
 
-                        // Compare the dates using Date objects
-                        val taskDate = sdfToday.parse(taskDueDateFormatted)
-
-                        // Check if task is completed or missed
-                        if (task.is_completed == 1) {
-                            doneList.add(task)
-                        } else if (taskDate.before(currentDate)) {
-                            // If the task's due date is before today's date
-                            missedList.add(task)
-                        } else {
-                            // Task is due soon or later
-                            dueSoonList.add(task)
+                        when {
+                            task.is_completed == 1 -> doneList.add(task)
+                            dueDate != null && dueDate.before(today) -> missedList.add(task)
+                            else -> dueSoonList.add(task)
                         }
 
                     } catch (e: ParseException) {
-                        // Handle parsing errors (e.g., incorrect date format)
-                        Toast.makeText(this, "Error parsing due date for task: ${task.title}", Toast.LENGTH_SHORT).show()
-                        continue  // Skip this task if the date format is incorrect
+                        Toast.makeText(this, "Date error: ${task.title}", Toast.LENGTH_SHORT).show()
                     }
                 }
 
-                // Notify the adapters to update the UI
                 adapterDone.notifyDataSetChanged()
                 adapterDueSoon.notifyDataSetChanged()
                 adapterMissed.notifyDataSetChanged()
-
             },
-            { error ->
-                // Handle error during the API request
-                error.printStackTrace()
-            }
+            { it.printStackTrace() }
         )
 
-        // Add the request to the Volley queue
         Volley.newRequestQueue(this).add(request)
     }
-
-
 }
