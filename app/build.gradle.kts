@@ -2,7 +2,9 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.google.gms.google.services)
+
 }
+
 
 android {
     namespace = "com.i230786i230504.studybuddy"
@@ -37,6 +39,19 @@ android {
 }
 
 dependencies {
+
+    // Room Database
+    implementation ("androidx.room:room-runtime:2.6.1")
+
+// Kotlin Extensions
+    implementation ("androidx.room:room-ktx:2.6.1")
+
+// WorkManager for future syncing task
+    implementation ("androidx.work:work-runtime-ktx:2.9.0")
+
+// Lifecycle scope (coroutines needed)
+    implementation ("androidx.lifecycle:lifecycle-runtime-ktx:2.8.0")
+
 
     implementation(platform("com.google.firebase:firebase-bom:33.5.1"))
     implementation("com.google.firebase:firebase-messaging")
