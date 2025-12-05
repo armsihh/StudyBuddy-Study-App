@@ -103,7 +103,7 @@
             android:paddingEnd="40dp"
             android:layout_marginBottom="2dp"/>
 
-        <!-- Forgot Password -->
+        <!-- Forgot Password
         <TextView
             android:id="@+id/forgotPassword"
             android:layout_width="wrap_content"
@@ -114,7 +114,7 @@
             android:fontFamily="@font/nunitosans_regular"
             android:layout_gravity="center_horizontal"
             android:layout_marginBottom="5dp"
-            android:layout_marginTop="8dp"/>
+            android:layout_marginTop="8dp"/>-->
     </LinearLayout>
 
     <!-- Sign up section -->
