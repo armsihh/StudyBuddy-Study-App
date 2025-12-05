@@ -124,36 +124,6 @@
                     app:tint="@color/coral" />
             </LinearLayout>
 
-            <!-- Update Password Card -->
-            <LinearLayout
-                android:id="@+id/btnUpdatePassword"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/rounded_coral_box"
-                android:backgroundTint="@color/neonyellow"
-                android:orientation="horizontal"
-                android:paddingVertical="18dp"
-                android:gravity="center_vertical"
-                android:paddingHorizontal="20dp"
-                android:layout_marginTop="18dp"
-                android:layout_marginBottom="30dp">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Update Password"
-                    android:textSize="18sp"
-                    android:fontFamily="@font/nunitosans_regular"
-                    android:textColor="@color/coral"
-                    android:textStyle="bold" />
-
-                <ImageView
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:src="@drawable/chevron_right"
-                    app:tint="@color/coral" />
-            </LinearLayout>
 
         </LinearLayout>
     </ScrollView>
