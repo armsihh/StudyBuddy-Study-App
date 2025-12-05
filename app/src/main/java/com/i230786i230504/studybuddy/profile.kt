@@ -185,4 +185,9 @@ class profile : AppCompatActivity() {
             eduinfo.text = "$level in $program\n$institute"
         }
     }
+
+    override fun onResume() {
+        super.onResume()
+        loadUserData()
+    }
 }

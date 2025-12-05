@@ -111,7 +111,7 @@
             android:layout_height="wrap_content"
             android:background="@drawable/rounded_coral_box"
             android:orientation="vertical"
-            android:padding="15dp">
+            android:padding="10dp">
 
             <!-- Month Navigation -->
             <RelativeLayout
