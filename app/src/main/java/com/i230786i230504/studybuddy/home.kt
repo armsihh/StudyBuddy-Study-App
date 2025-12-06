@@ -1,6 +1,9 @@
 package com.i230786i230504.studybuddy
 
+import android.app.Dialog
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -57,18 +60,31 @@ class home : AppCompatActivity() {
         // Logout Popup
         val logoutPopup = findViewById<LinearLayout>(R.id.logoutpopup)
         findViewById<RelativeLayout>(R.id.logoutBtn).setOnClickListener {
-            logoutPopup.visibility = LinearLayout.VISIBLE
 
-            findViewById<TextView>(R.id.yesBtn).setOnClickListener {
+            val dialog = Dialog(this)
+            dialog.setContentView(R.layout.logout_popup)
+            dialog.setCancelable(false) // Prevent click outside to close
+
+            // Transparent background so round corners show properly
+            dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+
+            val yesBtn = dialog.findViewById<TextView>(R.id.yesBtn)
+            val noBtn = dialog.findViewById<TextView>(R.id.noBtn)
+
+            yesBtn.setOnClickListener {
                 sessionManager.logout()
                 val intent = Intent(this, login::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 startActivity(intent)
                 finish()
+                dialog.dismiss()
             }
-            findViewById<TextView>(R.id.noBtn).setOnClickListener {
-                logoutPopup.visibility = LinearLayout.GONE
+
+            noBtn.setOnClickListener {
+                dialog.dismiss()
             }
+
+            dialog.show()
         }
 
         // Menu Buttons

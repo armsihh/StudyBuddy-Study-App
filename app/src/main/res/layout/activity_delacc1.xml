@@ -51,7 +51,7 @@
         android:layout_centerHorizontal="true"
         android:layout_marginEnd="80dp"
         android:layout_below="@id/disclaimerHeading"
-        android:src="@drawable/chevron_left"
+        android:src="@drawable/del"
         android:contentDescription="Illustration" />
 
     <!-- Warning Text -->

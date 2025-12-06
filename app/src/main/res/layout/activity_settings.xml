@@ -107,6 +107,7 @@
                     android:layout_height="wrap_content"
                     android:text="Notifications"
                     android:textColor="@color/coral"
+                    android:id="@+id/notif"
                     android:textSize="16sp"
                     android:fontFamily="@font/nunitosans_bold"/>
 
@@ -147,31 +148,6 @@
             </RelativeLayout>
 
             <!-- Option 4 -->
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/resource_item_bg"
-                android:padding="12dp"
-                android:layout_marginBottom="8dp"
-                android:backgroundTint="@color/dullyellow"
-                android:clipToOutline="true">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Focus Mode"
-                    android:textColor="@color/coral"
-                    android:textSize="16sp"
-                    android:fontFamily="@font/nunitosans_bold"/>
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:src="@drawable/chevron_right"
-                    app:tint="@color/coral"
-                    android:layout_alignParentEnd="true"
-                    android:id="@+id/focusModeBtn"/>
-            </RelativeLayout>
 
         </LinearLayout>
 

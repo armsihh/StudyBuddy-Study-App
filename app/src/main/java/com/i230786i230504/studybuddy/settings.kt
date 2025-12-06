@@ -23,7 +23,11 @@ class settings : AppCompatActivity() {
         }
 
 
+val notif = findViewById<TextView>(R.id.notif)
 
+        notif.setOnClickListener{
+            startActivity(Intent(this, notifsettings::class.java))
+        }
 
     }
 }

@@ -47,8 +47,13 @@ class TasksAdapter(
         // 🔹 DEBUG CLICK — only show notification
         holder.itemView.setOnClickListener {
             Toast.makeText(context, "Clicked: ${task.title}", Toast.LENGTH_SHORT).show()
-            showTaskNotification(task)
+
+            val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+            if (prefs.getBoolean("notifEnabled", true)) {
+                showTaskNotification(task)
+            }
         }
+
 
         // 🔹 EDIT BUTTON — only open edit screen
         holder.editBtn.setOnClickListener {
