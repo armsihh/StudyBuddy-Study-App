@@ -31,16 +31,12 @@ class accountsettings : AppCompatActivity() {
 
         val updatephonebtn = findViewById<LinearLayout>(R.id.btnUpdatePhone)
         val updateemailbtn = findViewById<LinearLayout>(R.id.btnUpdateEmail)
-        val updatepasswordbtn = findViewById<LinearLayout>(R.id.btnUpdatePassword)
 
         updatephonebtn.setOnClickListener {
             startActivity(Intent(this, updatephone::class.java))
         }
         updateemailbtn.setOnClickListener {
             startActivity(Intent(this, updatemail::class.java))
-        }
-        updatepasswordbtn.setOnClickListener {
-            startActivity(Intent(this, updatepassword::class.java))
         }
 
         fetchUserData()
@@ -104,6 +100,11 @@ class accountsettings : AppCompatActivity() {
         }
 
         Volley.newRequestQueue(this).add(request)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        fetchUserData()
     }
 
 }

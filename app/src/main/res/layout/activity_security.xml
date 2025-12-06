@@ -10,7 +10,7 @@
 
     <!-- Back Arrow -->
     <ImageView
-        android:id="@+id/backArrow"
+        android:id="@+id/backbtn"
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:layout_marginStart="20dp"
@@ -33,7 +33,7 @@
 
     <!-- Notifications Setting Card -->
     <LinearLayout
-        android:id="@+id/notificationCard"
+        android:id="@+id/updatePasswordBtn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -52,22 +52,18 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Keep me logged in"
+            android:text="Update Password"
             android:textColor="#000"
             android:textSize="18sp"
             android:paddingTop="23dp"
             android:paddingBottom="23dp"
             android:fontFamily="@font/nunitosans_bold"/>
 
-        <!-- Switch -->
-        <Switch
-            android:id="@+id/notificationSwitch"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:track="@drawable/switch_track"
-            android:thumb="@drawable/switch_thumb"
-            android:checked="true"
-            android:showText="false" />
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@drawable/chevron_right"
+            app:tint="@color/coral" />
     </LinearLayout>
 
 </RelativeLayout>

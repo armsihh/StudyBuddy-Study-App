@@ -76,6 +76,32 @@ class profile : AppCompatActivity() {
             startActivity(Intent(this, accountsettings::class.java))
         }
 
+        findViewById<ImageView>(R.id.tasksBtn).setOnClickListener {
+            startActivity(Intent(this, taskspage::class.java))
+            finish()
+        }
+
+        findViewById<ImageView>(R.id.studysessionBtn).setOnClickListener {
+            startActivity(Intent(this, studysessions::class.java))
+            finish()
+        }
+
+        findViewById<ImageView>(R.id.calendarBtn).setOnClickListener {
+            startActivity(Intent(this, calender::class.java))
+            finish()
+        }
+
+        findViewById<ImageView>(R.id.notifsBtn).setOnClickListener {
+            startActivity(Intent(this, notifspage::class.java))
+            finish()
+        }
+
+        findViewById<ImageView>(R.id.homeBtn).setOnClickListener {
+            startActivity(Intent(this, home::class.java))
+            finish()
+        }
+
+
         if (userId == null) {
             Toast.makeText(this, "User not logged in", Toast.LENGTH_SHORT).show()
             return

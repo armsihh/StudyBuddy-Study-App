@@ -23,7 +23,8 @@
                 android:layout_width="30dp"
                 android:layout_height="30dp"
                 android:background="@drawable/chevron_left"
-                android:backgroundTint="@color/coral" />
+                android:backgroundTint="@color/coral"
+                android:id="@+id/backbtn"/>
 
             <TextView
                 android:layout_width="0dp"
@@ -96,7 +97,7 @@
             android:paddingVertical="17dp"
             android:layout_marginTop="6dp"
             android:hint="Enter new Email..."
-            android:inputType="phone" />
+            android:inputType="textEmailAddress" />
 
     </LinearLayout>
 
@@ -113,6 +114,7 @@
         android:paddingVertical="15dp"
         android:paddingHorizontal="50dp"
         android:layout_centerHorizontal="true"
-        android:layout_marginBottom="15dp" />
+        android:layout_marginBottom="15dp"
+        android:fontFamily="@font/nunitosans_semibold"/>
 
 </RelativeLayout>

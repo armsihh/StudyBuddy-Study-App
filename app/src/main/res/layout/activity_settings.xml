@@ -73,7 +73,8 @@
                 android:padding="12dp"
                 android:layout_marginBottom="8dp"
                 android:backgroundTint="@color/dullyellow"
-                android:clipToOutline="true">
+                android:clipToOutline="true"
+                android:id="@+id/acctSettingsBtn">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -88,8 +89,7 @@
                     android:layout_height="20dp"
                     android:src="@drawable/chevron_right"
                     app:tint="@color/coral"
-                    android:layout_alignParentEnd="true"
-                    android:id="@+id/acctSettingsBtn"/>
+                    android:layout_alignParentEnd="true"/>
             </RelativeLayout>
 
             <!-- Option 2 -->
@@ -100,14 +100,14 @@
                 android:padding="12dp"
                 android:layout_marginBottom="8dp"
                 android:backgroundTint="@color/dullyellow"
-                android:clipToOutline="true">
+                android:clipToOutline="true"
+                android:id="@+id/notifsBtn">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Notifications"
                     android:textColor="@color/coral"
-                    android:id="@+id/notif"
                     android:textSize="16sp"
                     android:fontFamily="@font/nunitosans_bold"/>
 
@@ -116,8 +116,7 @@
                     android:layout_height="20dp"
                     android:src="@drawable/chevron_right"
                     app:tint="@color/coral"
-                    android:layout_alignParentEnd="true"
-                    android:id="@+id/notifsBtn"/>
+                    android:layout_alignParentEnd="true"/>
             </RelativeLayout>
 
             <!-- Option 3 -->
@@ -128,7 +127,8 @@
                 android:padding="12dp"
                 android:layout_marginBottom="8dp"
                 android:backgroundTint="@color/dullyellow"
-                android:clipToOutline="true">
+                android:clipToOutline="true"
+                android:id="@+id/securityBtn">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -143,11 +143,9 @@
                     android:layout_height="20dp"
                     android:src="@drawable/chevron_right"
                     app:tint="@color/coral"
-                    android:layout_alignParentEnd="true"
-                    android:id="@+id/securityBtn"/>
+                    android:layout_alignParentEnd="true"/>
             </RelativeLayout>
 
-            <!-- Option 4 -->
 
         </LinearLayout>
 
@@ -174,11 +172,11 @@
 
             <RelativeLayout
                 android:layout_width="match_parent"
-
                 android:layout_height="wrap_content"
                 android:background="@drawable/resource_item_bg"
                 android:padding="12dp"
-                android:backgroundTint="@color/dullyellow">
+                android:backgroundTint="@color/dullyellow"
+                android:id="@+id/deleteacctBtn">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -194,8 +192,7 @@
                     android:layout_height="20dp"
                     android:src="@drawable/chevron_right"
                     app:tint="@color/coral"
-                    android:layout_alignParentEnd="true"
-                    android:id="@+id/deleteacctBtn"/>
+                    android:layout_alignParentEnd="true"/>
             </RelativeLayout>
         </LinearLayout>
 

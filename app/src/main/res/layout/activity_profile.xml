@@ -336,6 +336,69 @@
             </LinearLayout>
 
         </LinearLayout>
+
+
     </LinearLayout>
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_alignParentBottom="true"
+        android:background="@color/lightcoral"
+        android:padding="10dp"
+        android:layout_gravity="bottom">
+
+        <!-- Home -->
+        <ImageView
+            android:id="@+id/homeBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/vector__1_"
+            android:gravity="center"
+            app:tint = "@color/neonyellow"/>
+
+        <!-- Todo -->
+        <ImageView
+            android:id="@+id/notifsBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/vector__2_"
+            android:gravity="center" />
+
+        <!-- Center Study Session Button -->
+        <ImageView
+            android:id="@+id/studysessionBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/group_11"
+            android:gravity="center"/>
+
+        <!-- Icon 3 -->
+        <ImageView
+            android:id="@+id/calendarBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/vector__3_"
+            android:gravity="center"
+            />
+
+        <!-- Task -->
+        <ImageView
+            android:id="@+id/tasksBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/vector"
+            android:gravity="center" />
+
+    </LinearLayout>
+
+
 
 </FrameLayout>

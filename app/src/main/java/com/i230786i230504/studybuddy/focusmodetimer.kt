@@ -51,6 +51,21 @@ class focusmodetimer : AppCompatActivity() {
         val overlay = findViewById<View>(R.id.overlay)
         val yesBtn = overlay.findViewById<TextView>(R.id.yesBtn)
         val noBtn = overlay.findViewById<TextView>(R.id.noBtn)
+        val musicplaybtn = findViewById<ImageButton>(R.id.soundonbtn)
+        val musicstopbtn = findViewById<ImageButton>(R.id.soundoffbtn)
+
+        musicstopbtn.setOnClickListener {
+            mediaPlayer?.pause()
+            musicplaybtn.visibility = View.VISIBLE
+            musicstopbtn.visibility = View.GONE
+        }
+
+        musicplaybtn.setOnClickListener {
+            mediaPlayer?.start()
+            musicplaybtn.visibility = View.GONE
+            musicstopbtn.visibility = View.VISIBLE
+        }
+
 
         sessionTitle.text = sessionName
 
