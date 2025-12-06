@@ -198,6 +198,7 @@
 
             <RelativeLayout
                 android:layout_width="match_parent"
+
                 android:layout_height="wrap_content"
                 android:background="@drawable/resource_item_bg"
                 android:padding="12dp"
@@ -206,6 +207,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:id="@+id/del"
                     android:text="Delete My Account"
                     android:textColor="@color/coral"
                     android:textSize="16sp"

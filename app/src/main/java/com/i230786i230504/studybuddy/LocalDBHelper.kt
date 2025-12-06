@@ -24,22 +24,14 @@ class LocalDBHelper(context: Context) :
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 title TEXT,
                 description TEXT,
-                due_date TEXT,  -- yyyy-MM-dd format required
+                due_date TEXT,
                 due_time TEXT,
                 is_completed INTEGER,
                 user_id TEXT,
-                synced INTEGER DEFAULT 0
+                synced INTEGER DEFAULT 1
             );
         """)
     }
-
-    override fun onUpgrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {
-        db?.execSQL("DROP TABLE IF EXISTS $TABLE_USERS")
-        db?.execSQL("DROP TABLE IF EXISTS $TABLE_TASKS")
-        onCreate(db)
-    }
-
-    // ---------------- SAVE USER FOR OFFLINE LOGIN ----------------
 
     fun saveUserCredentials(userId: String, email: String, password: String) {
         val db = writableDatabase
@@ -53,100 +45,70 @@ class LocalDBHelper(context: Context) :
 
     fun validateOfflineLogin(email: String, password: String): Boolean {
         val db = readableDatabase
-        val cursor = db.rawQuery(
+        val cur = db.rawQuery(
             "SELECT * FROM $TABLE_USERS WHERE email=? AND password=?",
             arrayOf(email, password)
         )
-        val valid = cursor.moveToFirst()
-        cursor.close()
+        val ok = cur.moveToFirst()
+        cur.close()
         db.close()
-        return valid
+        return ok
     }
 
-    // ---------------- TASK STORAGE + SYNC LOGIC ----------------
-
-    fun saveTask(task: TaskModel, userId: Int) {
+    fun replaceTasks(userId: Int, tasks: ArrayList<TaskModel>) {
         val db = writableDatabase
-        val cv = ContentValues()
-        cv.put("title", task.title)
-        cv.put("description", task.description)
-        cv.put("due_date", task.due_date)
-        cv.put("due_time", task.due_time)
-        cv.put("is_completed", task.is_completed)
-        cv.put("user_id", userId.toString())
-        cv.put("synced", 0)
-        db.insert(TABLE_TASKS, null, cv)
-        db.close()
-    }
+        db.delete(TABLE_TASKS, "user_id=?", arrayOf(userId.toString()))
 
-    fun markTaskSynced(localRowId: Int) {
-        val db = writableDatabase
-        db.execSQL("UPDATE $TABLE_TASKS SET synced=1 WHERE id=$localRowId")
-        db.close()
-    }
-
-    fun getUnsyncedTasks(userId: Int): ArrayList<TaskModel> {
-        val db = readableDatabase
-        val list = ArrayList<TaskModel>()
-        val cursor = db.rawQuery(
-            "SELECT * FROM $TABLE_TASKS WHERE user_id=? AND synced=0",
-            arrayOf(userId.toString())
-        )
-
-        if (cursor.moveToFirst()) {
-            do {
-                val task = TaskModel(
-                    cursor.getInt(cursor.getColumnIndexOrThrow("id")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("title")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("description")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("due_date")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("due_time")),
-                    cursor.getInt(cursor.getColumnIndexOrThrow("is_completed"))
-                )
-                list.add(task)
-            } while (cursor.moveToNext())
+        for (task in tasks) {
+            val cv = ContentValues()
+            cv.put("id", task.id)
+            cv.put("title", task.title)
+            cv.put("description", task.description)
+            cv.put("due_date", task.due_date)
+            cv.put("due_time", task.due_time)
+            cv.put("is_completed", task.is_completed)
+            cv.put("user_id", userId)
+            cv.put("synced", 1)
+            db.insert(TABLE_TASKS, null, cv)
         }
-        cursor.close()
         db.close()
-        return list
     }
 
     fun getTasks(userId: Int): ArrayList<TaskModel> {
-        val tasks = ArrayList<TaskModel>()
+        val list = ArrayList<TaskModel>()
         val db = readableDatabase
-        val cursor = db.rawQuery(
+        val cur = db.rawQuery(
             "SELECT * FROM $TABLE_TASKS WHERE user_id=? ORDER BY id DESC",
             arrayOf(userId.toString())
         )
 
-        if (cursor.moveToFirst()) {
-            do {
-                tasks.add(
-                    TaskModel(
-                        cursor.getInt(cursor.getColumnIndexOrThrow("id")),
-                        cursor.getString(cursor.getColumnIndexOrThrow("title")),
-                        cursor.getString(cursor.getColumnIndexOrThrow("description")),
-                        cursor.getString(cursor.getColumnIndexOrThrow("due_date")),
-                        cursor.getString(cursor.getColumnIndexOrThrow("due_time")),
-                        cursor.getInt(cursor.getColumnIndexOrThrow("is_completed"))
-                    )
+        while (cur.moveToNext()) {
+            list.add(
+                TaskModel(
+                    cur.getInt(cur.getColumnIndexOrThrow("id")),
+                    cur.getString(cur.getColumnIndexOrThrow("title")),
+                    cur.getString(cur.getColumnIndexOrThrow("description")),
+                    cur.getString(cur.getColumnIndexOrThrow("due_date")),
+                    cur.getString(cur.getColumnIndexOrThrow("due_time")),
+                    cur.getInt(cur.getColumnIndexOrThrow("is_completed"))
                 )
-            } while (cursor.moveToNext())
+            )
         }
-        cursor.close()
+
+        cur.close()
         db.close()
-        return tasks
+        return list
     }
 
-    fun clearTasks(userId: Int) {
-        val db = writableDatabase
-        db.delete(TABLE_TASKS, "user_id=?", arrayOf(userId.toString()))
-        db.close()
+    override fun onUpgrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {
+        db?.execSQL("DROP TABLE IF EXISTS $TABLE_USERS")
+        db?.execSQL("DROP TABLE IF EXISTS $TABLE_TASKS")
+        onCreate(db)
     }
 
     companion object {
         private const val DB_NAME = "StudyBuddyLocal.db"
-        private const val DB_VERSION = 4
+        private const val DB_VERSION = 5
 
         const val TABLE_USERS = "users"
         const val TABLE_TASKS = "tasks"
