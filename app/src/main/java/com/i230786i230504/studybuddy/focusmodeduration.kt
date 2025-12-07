@@ -19,7 +19,6 @@ class focusmodeduration : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_focusmodeduration)
 
-        // NumberPicker setup
         val picker = findViewById<NumberPicker>(R.id.timePicker)
 
         val times = arrayOf("5 minutes", "10 minutes", "15 minutes", "25 minutes", "30 minutes", "45 minutes", "60 minutes")
@@ -31,12 +30,10 @@ class focusmodeduration : AppCompatActivity() {
         picker.wrapSelectorWheel = true
         picker.descendantFocusability = NumberPicker.FOCUS_BLOCK_DESCENDANTS // avoid keyboard popup
 
-        // Back button (optional)
         findViewById<View>(R.id.backbtn).setOnClickListener {
             finish()
         }
 
-        // Next button — get selected time and pass to next activity
         findViewById<Button>(R.id.nextBtn).setOnClickListener {
             val selectedIndex = picker.value
             val selectedTimeText = times[selectedIndex] // e.g., "25 min"

@@ -20,7 +20,6 @@ class notifsettings : AppCompatActivity() {
         val isEnabled = prefs.getBoolean("notifEnabled", true)
         notifSwitch.isChecked = isEnabled
 
-        // Apply saved state on launch
         notificationManager.setNotificationsEnabled(isEnabled)
 
         notifSwitch.setOnCheckedChangeListener { _, checked ->
@@ -33,7 +32,6 @@ class notifsettings : AppCompatActivity() {
     }
 }
 
-// Extension function to toggle notifications
 fun NotificationManager.setNotificationsEnabled(enabled: Boolean) {
     if (!enabled) {
         this.cancelAll() // Stops notifications immediately

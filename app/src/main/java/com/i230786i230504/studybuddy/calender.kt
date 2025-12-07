@@ -95,21 +95,17 @@ class calender : AppCompatActivity() {
         monthText.text = monthNames[month]
         yearText.text = year.toString()
 
-        // First day of month
         val tempCal = calendar.clone() as Calendar
         tempCal.set(Calendar.DAY_OF_MONTH, 1)
         val firstDay = tempCal.get(Calendar.DAY_OF_WEEK) // Sunday = 1
 
-        // Number of days in month
         val maxDay = tempCal.getActualMaximum(Calendar.DAY_OF_MONTH)
 
-        // Today's date
         val todayCal = Calendar.getInstance()
         val todayDay = todayCal.get(Calendar.DAY_OF_MONTH)
         val todayMonth = todayCal.get(Calendar.MONTH)
         val todayYear = todayCal.get(Calendar.YEAR)
 
-        // Clear grid and reset to default style
         for (tv in dateViews) {
             tv.text = ""
             tv.setBackgroundResource(R.drawable.date_bg_plain) // default background
@@ -123,7 +119,6 @@ class calender : AppCompatActivity() {
                 val tv = dateViews[i]
                 tv.text = dayCounter.toString()
 
-                // Highlight today with neon yellow circle and coral text
                 if (dayCounter == todayDay && month == todayMonth && year == todayYear) {
                     tv.setBackgroundResource(R.drawable.date_bg_today) // neon yellow circle drawable
                     tv.setTextColor(resources.getColor(R.color.coral, null))

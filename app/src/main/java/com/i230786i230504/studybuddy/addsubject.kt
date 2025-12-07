@@ -71,9 +71,6 @@ class addsubject : AppCompatActivity() {
         handleSubmit()
     }
 
-    // ----------------------------------------------------------
-    // image picker
-    // ----------------------------------------------------------
     private fun handleCoverImagePick() {
         coverBtn.setOnClickListener {
 
@@ -87,9 +84,6 @@ class addsubject : AppCompatActivity() {
         }
     }
 
-    // ----------------------------------------------------------
-    // color picker logic
-    // ----------------------------------------------------------
     private fun handleColorPicker() {
         for (i in 0 until colorPicker.childCount) {
             val view = colorPicker.getChildAt(i)
@@ -122,9 +116,6 @@ class addsubject : AppCompatActivity() {
         }
     }
 
-    // ----------------------------------------------------------
-    // highlight selected color
-    // ----------------------------------------------------------
     private fun highlightSelectedColor(selectedView: View) {
         for (i in 0 until colorPicker.childCount) {
             val v = colorPicker.getChildAt(i)
@@ -145,9 +136,6 @@ class addsubject : AppCompatActivity() {
         }
     }
 
-    // ----------------------------------------------------------
-    // submit form
-    // ----------------------------------------------------------
     private fun handleSubmit() {
         btnAdd.setOnClickListener {
 

@@ -26,10 +26,8 @@ class focusmodemusic : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_focusmodemusic)
 
-        // Receive session time from previous activity
         val sessionMinutes = intent.getIntExtra("minutes", 10)
 
-        // NumberPicker setup
         val picker = findViewById<NumberPicker>(R.id.trackPicker)
         val tracks = arrayOf("Track 1", "Track 2", "Track 3", "Track 4")
 
@@ -40,10 +38,8 @@ class focusmodemusic : AppCompatActivity() {
         picker.wrapSelectorWheel = true
         picker.descendantFocusability = NumberPicker.FOCUS_BLOCK_DESCENDANTS
 
-        // Checkbox setup
         val noMusicCheck = findViewById<CheckBox>(R.id.noMusicCheck)
 
-        // Initial colors
         val defaultCheckboxColor = getColor(R.color.greyblue)
         val neonYellow = getColor(R.color.neonyellow)
         val grey = Color.parseColor("#808080") // NumberPicker disabled color
@@ -63,14 +59,12 @@ class focusmodemusic : AppCompatActivity() {
             }
         }
 
-        // Play preview whenever a new track is selected (if checkbox not checked)
         picker.setOnValueChangedListener { _, _, newVal ->
             if (!noMusicCheck.isChecked) {
                 playPreview(newVal)
             }
         }
 
-        // Next button
         findViewById<Button>(R.id.nextBtn).setOnClickListener {
             stopPreview()
             val trackId = if (noMusicCheck.isChecked) -1 else picker.value
@@ -80,13 +74,11 @@ class focusmodemusic : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Back button
         findViewById<View>(R.id.backbtn).setOnClickListener {
             stopPreview()
             finish()
         }
 
-        // Start preview for default track
         if (!noMusicCheck.isChecked) {
             playPreview(picker.value)
         }
@@ -102,9 +94,8 @@ class focusmodemusic : AppCompatActivity() {
 
     }
 
-    // Play 20-second snippet of selected track
     private fun playPreview(trackIndex: Int) {
-        stopPreview() // stop any currently playing track
+        stopPreview()
 
         val trackResId = when (trackIndex) {
             0 -> R.raw.track1
@@ -130,7 +121,6 @@ class focusmodemusic : AppCompatActivity() {
         handler.removeCallbacksAndMessages(null)
     }
 
-    // Helper function to set NumberPicker text color
     private fun setNumberPickerTextColor(numberPicker: NumberPicker, color: Int) {
         try {
             val count = numberPicker.childCount

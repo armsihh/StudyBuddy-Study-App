@@ -23,13 +23,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         super.onMessageReceived(remoteMessage)
-        // If you use "notification" payload, FCM will show it automatically.
-        // If you ever send only "data" payload, handle custom notification here.
     }
 
     private fun sendTokenToServer(token: String) {
-        // We need user_id; but this service is created before login sometimes.
-        // Use SessionManager; if user not logged in, do nothing now.
+
         val sessionManager = SessionManager(applicationContext)
         val userId = sessionManager.getUserId() ?: return
 
@@ -37,7 +34,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
         val request = object : StringRequest(
             Method.POST, url,
-            { /* success, no need to do anything */ },
+            {},
             { error -> error.printStackTrace() }
         ) {
             override fun getParams(): MutableMap<String, String> {

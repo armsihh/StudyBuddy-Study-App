@@ -74,13 +74,6 @@ class viewresource : AppCompatActivity() {
             if (position != RecyclerView.NO_POSITION && position < imageList.size) {
                 val imageToDelete = imageList[position]
 
-                // Optional: confirm with user
-                // AlertDialog.Builder(this)
-                //     .setTitle("Delete Image")
-                //     .setMessage("Are you sure you want to delete this image?")
-                //     .setPositiveButton("Yes") { _, _ -> deleteImage(imageToDelete, position) }
-                //     .setNegativeButton("Cancel", null)
-                //     .show()
 
                 deleteImage(imageToDelete, position)
             }

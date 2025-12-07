@@ -12,7 +12,6 @@ class NotificationsAdapter(
 
     inner class NotifHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvTitle: TextView = view.findViewById(R.id.taskTitle)
-        // if you want more fields later, add here
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NotifHolder {

@@ -141,7 +141,6 @@ class profile : AppCompatActivity() {
                     if (!sessionPfp.isNullOrEmpty()) {
                         loadProfilePictureFromPath(sessionPfp)
                     } else {
-                        // fallback to API path if session empty
                         val profilePicFromApi = user.optString("profile_pic", "")
                         loadProfilePictureFromPath(profilePicFromApi)
                     }

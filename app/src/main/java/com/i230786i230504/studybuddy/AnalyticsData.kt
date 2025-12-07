@@ -6,5 +6,5 @@ data class AnalyticsData(
     val tasksMissed: Int,
     val totalSubjects: Int,
     val totalMaterials: Int,
-    val totalFocusTime: Int // now in milliseconds
+    val totalFocusTime: Int
 )

@@ -44,7 +44,7 @@ class accountsettings : AppCompatActivity() {
 
     private fun fetchUserData() {
         val userId = SessionManager(this).getUserId() ?: return
-        val url = BaseURL.BASE_URL + "get_user_profile.php" // replace with your PHP file
+        val url = BaseURL.BASE_URL + "get_user_profile.php"
 
         val request = object : StringRequest(
             Request.Method.POST,

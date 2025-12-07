@@ -54,9 +54,6 @@ class analytics : AppCompatActivity() {
         loadAnalytics(userId)
     }
 
-    // =====================================================================
-    //                        LOAD ANALYTICS FUNCTION
-    // =====================================================================
     private fun loadAnalytics(userId: Int) {
 
         val url = BaseURL.BASE_URL + "get_analytics.php"
@@ -102,9 +99,6 @@ class analytics : AppCompatActivity() {
         Volley.newRequestQueue(this).add(request)
     }
 
-    // =====================================================================
-    //                    UPDATE UI WITH ANALYTICS
-    // =====================================================================
     private fun updateUI(analytics: AnalyticsData) {
         tvCompleted.text = analytics.tasksCompleted.toString()
         tvMissed.text = analytics.tasksMissed.toString()
@@ -114,7 +108,6 @@ class analytics : AppCompatActivity() {
         tvFocusTime.text = convertToTimeFormat(analytics.totalFocusTime)
     }
 
-    // Convert milliseconds to HH:MM:SS
     private fun convertToTimeFormat(totalMillis: Int): String {
         val totalSeconds = totalMillis / 1000
         val hours = totalSeconds / 3600

@@ -44,7 +44,6 @@ class TasksAdapter(
             if (task.is_completed == 1) R.drawable.ellipse_filled else R.drawable.ellipse_3
         )
 
-        // 🔹 DEBUG CLICK — only show notification
         holder.itemView.setOnClickListener {
             Toast.makeText(context, "Clicked: ${task.title}", Toast.LENGTH_SHORT).show()
 
@@ -55,7 +54,6 @@ class TasksAdapter(
         }
 
 
-        // 🔹 EDIT BUTTON — only open edit screen
         holder.editBtn.setOnClickListener {
             if (task.is_completed == 1) {
                 Toast.makeText(context, "Completed tasks cannot be edited", Toast.LENGTH_SHORT).show()
@@ -65,7 +63,6 @@ class TasksAdapter(
             onEditClicked(task)
         }
 
-        // 🔹 Toggle completion on circle
         holder.circle.setOnClickListener {
             Toast.makeText(context, "Toggle: ${task.title}", Toast.LENGTH_SHORT).show()
             toggleTaskCompleted(task, position)
@@ -102,7 +99,6 @@ class TasksAdapter(
         Volley.newRequestQueue(context).add(request)
     }
 
-    /** 🔔 LOCAL NOTIFICATION to debug */
     private fun showTaskNotification(task: TaskModel) {
 
         Toast.makeText(context, "Notif for: ${task.title}", Toast.LENGTH_SHORT).show()

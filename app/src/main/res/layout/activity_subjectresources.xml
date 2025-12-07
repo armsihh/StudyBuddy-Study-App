@@ -45,15 +45,31 @@
             android:background="@android:color/transparent"/>-->
     </LinearLayout>
 
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="22dp"
+        android:background="@drawable/rounded_white_box"
+        android:layout_margin="15dp"
+        android:textColor="@color/black"
+        android:fontFamily="@font/nunitosans_regular"
+        android:hint="Search"
+        android:padding="10dp"
+        android:textColorHint="@color/grey"
+        android:layout_below="@+id/topBar"
+        android:id="@+id/searchbox"
+        />
+
     <!-- Resource List -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/resourceRecycler"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/topBar"
+        android:layout_below="@id/searchbox"
         android:layout_marginBottom="80dp"
         android:padding="16dp"
-        android:clipToPadding="false" />
+        android:clipToPadding="false"
+        />
 
     <!-- Floating Add Button -->
     <RelativeLayout

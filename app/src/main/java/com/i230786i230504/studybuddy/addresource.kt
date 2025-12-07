@@ -38,7 +38,6 @@ class addresource : AppCompatActivity() {
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         recycler.layoutManager = layoutManager
 
-        // Snap effect & center first item
         val snapHelper = LinearSnapHelper()
         snapHelper.attachToRecyclerView(recycler)
 
@@ -56,10 +55,8 @@ class addresource : AppCompatActivity() {
         val titleEt = findViewById<EditText>(R.id.resourceTitle)
         val pageCounter = findViewById<TextView>(R.id.pageCount)
 
-        // Initialize counter
         pageCounter.text = "0 / ${images.size}"
 
-        // Update counter when scrolling
         recycler.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrollStateChanged(rv: RecyclerView, newState: Int) {
                 super.onScrollStateChanged(rv, newState)
